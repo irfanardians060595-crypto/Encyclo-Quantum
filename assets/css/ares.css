@@ -4215,3 +4215,43 @@ body.intro-pending #quantum-background{
 @media(max-width:760px){
   .topbar.ares-topbar.eq-global-header .top-actions .header-settings{width:29px!important;min-width:29px!important;height:30px!important;min-height:30px!important;font-size:12px!important}
 }
+
+
+/* IMPLEMENTATION 23 — WORKING UNISWAP CTA + CLEAN HEADER */
+.topbar.ares-topbar.eq-global-header .top-actions .header-settings,
+.topbar.ares-topbar.eq-global-header #open-settings{
+  display:none!important;
+}
+.buy-encyclo{
+  min-height:36px!important;
+  min-width:132px!important;
+  border:1px solid rgba(255,164,82,.72)!important;
+  background:linear-gradient(135deg,rgba(255,157,66,.24),rgba(193,88,27,.13))!important;
+  color:#FFF2E4!important;
+  box-shadow:0 0 0 1px rgba(255,148,62,.08),0 0 16px rgba(255,126,40,.18),inset 0 1px 0 rgba(255,230,202,.12)!important;
+  text-shadow:0 0 10px rgba(255,171,100,.14)!important;
+  animation:buyEncycloGlow23 2.8s ease-in-out infinite!important;
+}
+.buy-encyclo.is-ready{
+  cursor:pointer!important;
+  opacity:1!important;
+  border-color:rgba(255,170,95,.82)!important;
+  background:linear-gradient(135deg,rgba(255,157,66,.29),rgba(184,75,20,.18))!important;
+  color:#FFF5EC!important;
+}
+.buy-encyclo.is-ready .buy-encyclo-indicator{
+  background:#FF9A3D!important;
+  box-shadow:0 0 6px #FF9A3D,0 0 13px rgba(255,130,47,.78),0 0 22px rgba(255,115,35,.35)!important;
+}
+.buy-encyclo .buy-encyclo-arrow{color:#FFC18D!important}
+.buy-encyclo.is-ready:hover{
+  transform:translateY(-1px)!important;
+  border-color:#FFC18D!important;
+  background:linear-gradient(135deg,rgba(255,169,91,.40),rgba(202,89,27,.25))!important;
+  box-shadow:0 0 0 1px rgba(255,174,105,.16),0 0 22px rgba(255,126,40,.3),inset 0 1px 0 rgba(255,239,220,.2)!important;
+}
+@keyframes buyEncycloGlow23{
+  0%,100%{box-shadow:0 0 0 1px rgba(255,148,62,.06),0 0 12px rgba(255,126,40,.13),inset 0 1px 0 rgba(255,230,202,.10)}
+  50%{box-shadow:0 0 0 1px rgba(255,148,62,.15),0 0 22px rgba(255,126,40,.26),inset 0 1px 0 rgba(255,230,202,.18)}
+}
+@media(prefers-reduced-motion:reduce){.buy-encyclo{animation:none!important}}

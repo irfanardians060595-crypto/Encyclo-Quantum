@@ -44,40 +44,44 @@
     }
   }
 
-  // Header purchase action: enable only when the CA and a supported Uniswap chain are configured.
-  // This uses Uniswap's custom swap-link parameters; it does not custody funds or execute trades.
+  // Header purchase action: always open the official Uniswap Elysium swap surface.
+  // When the token CA exists, preselect it as the output asset. No fake CA is used.
   const buyButton = document.getElementById('buy-encyclo');
   if (buyButton) {
-    const chain = String(tokenConfig.uniswapChain || '').trim().toLowerCase();
-    const supportedUniswapChains = new Set([
-      'ethereum', 'unichain', 'arbitrum', 'avalanche', 'base', 'blast',
-      'bnb', 'celo', 'monad', 'optimism', 'polygon', 'soneium',
-      'worldchain', 'zksync', 'zora'
+    const chain = String(tokenConfig.uniswapChain || 'elysium').trim().toLowerCase();
+    const chainId = Number(tokenConfig.uniswapChainId || 99901);
+    const chainSlugs = new Set([
+      'ethereum', 'arbitrum', 'avalanche', 'base', 'bnb', 'celo',
+      'elysium', 'ink', 'linea', 'monad', 'optimism', 'polygon',
+      'soneium', 'unichain', 'worldchain', 'xlayer', 'zksync', 'zora'
     ]);
     const validEvmAddress = /^0x[a-fA-F0-9]{40}$/.test(contractAddress) &&
       !/^0x0{40}$/i.test(contractAddress);
+    const validChain = chainSlugs.has(chain) &&
+      (chain !== 'elysium' || chainId === 99901);
 
-    buyButton.classList.add('is-disabled');
-    buyButton.setAttribute('aria-disabled', 'true');
-    buyButton.removeAttribute('href');
-    buyButton.removeAttribute('target');
-    if (!validEvmAddress) {
-      buyButton.title = 'The official Encyclo contract address has not been configured yet.';
-    } else if (!supportedUniswapChains.has(chain)) {
-      buyButton.title = 'Set a Uniswap-supported network in assets/js/token-config.js before enabling this link.';
-    } else {
-      const swapUrl = new URL('https://app.uniswap.org/swap');
-      swapUrl.searchParams.set('chain', chain);
+    // The official Uniswap embed URL supports an explicit chain parameter.
+    // It avoids the broken legacy /swap path and opens directly into swap-only view.
+    const swapUrl = new URL('https://app.uniswap.org/embed');
+    swapUrl.searchParams.set('view', 'swap');
+    swapUrl.searchParams.set('chain', validChain ? chain : 'elysium');
+    swapUrl.searchParams.set('theme', 'dark');
+    if (validEvmAddress) {
       swapUrl.searchParams.set('outputCurrency', contractAddress);
-      buyButton.href = swapUrl.toString();
-      buyButton.target = '_blank';
-      buyButton.rel = 'noopener noreferrer';
-      buyButton.classList.remove('is-disabled');
-      buyButton.classList.add('is-ready');
-      buyButton.setAttribute('aria-disabled', 'false');
-      buyButton.setAttribute('aria-label', 'Buy Encyclo on Uniswap');
-      buyButton.title = `Open Encyclo swap on Uniswap (${chain}). Review the token and transaction details before confirming.`;
     }
+
+    buyButton.href = swapUrl.toString();
+    buyButton.target = '_blank';
+    buyButton.rel = 'noopener noreferrer';
+    buyButton.classList.remove('is-disabled');
+    buyButton.classList.add('is-ready');
+    buyButton.setAttribute('aria-disabled', 'false');
+    buyButton.setAttribute('aria-label', validEvmAddress
+      ? 'Buy Encyclo on Uniswap Elysium'
+      : 'Open Uniswap Elysium swap; Encyclo token address is coming soon');
+    buyButton.title = validEvmAddress
+      ? `Open Encyclo on Uniswap (${tokenConfig.networkLabel || chain}). Review the token, available route, price impact and transaction details before confirming.`
+      : 'Open Uniswap Elysium swap. The token address is not configured yet, so select Encyclo by its contract address after it is announced.';
   }
 
   // Shared motion helper: start a single canvas loop and pause it when the tab is hidden.

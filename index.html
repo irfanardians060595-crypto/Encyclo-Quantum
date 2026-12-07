@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/png" href="assets/images/encyclo-emblem-transparent.png">
+  <meta name="description" content="Encyclo Quantum — quantum ecosystem intelligence, research discovery, and advanced technology insights.">
+  <title>Encyclo Quantum — Quantum Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500;600&family=Oxanium:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- JARVIS Aurora design system, served from the original MIT-licensed repository. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fls-dev/JARVIS_Admin_Dashboard@main/templates/aurora/assets/css/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fls-dev/JARVIS_Admin_Dashboard@main/templates/aurora/assets/css/base.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fls-dev/JARVIS_Admin_Dashboard@main/templates/aurora/assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/ares.css?v=1.0.0-encyclo">
+</head>
+<body class="intro-pending">
+  <canvas id="quantum-background" class="quantum-background" aria-hidden="true"></canvas>
+  <canvas id="cursor-field" class="cursor-field" aria-hidden="true"></canvas>
+
+  <section class="intro-screen intro-video-mode" id="intro-screen" aria-label="Encyclo Quantum cinematic introduction">
+    <canvas id="intro-portal-canvas" aria-hidden="true"></canvas>
+    <div class="portal-vignette" aria-hidden="true"></div>
+    <div class="portal-scanlines" aria-hidden="true"></div>
+    <div class="intro-center-lockup">
+      <div class="intro-emblem-halo" aria-hidden="true"></div>
+      <img class="intro-center-logo" src="assets/images/encyclo-emblem-transparent.png" alt="Encyclo Quantum emblem">
+      <div class="intro-center-name">ENCYCLO QUANTUM</div>
+      <div class="intro-center-tagline">QUANTUM INTELLIGENCE · KNOWLEDGE · DISCOVERY</div>
+    </div>
+    <div class="intro-progress" role="progressbar" aria-label="Quantum field initialization" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1" id="intro-progress">
+      <div class="intro-progress-meta"><span>INITIALIZING QUANTUM FIELD</span><b id="intro-progress-value">01%</b></div>
+      <div class="intro-progress-track"><i id="intro-progress-fill"></i></div>
+      <div class="intro-progress-foot"><span>ESTABLISHING CONNECTION</span><span>ENCYCLO QUANTUM SYSTEM</span></div>
+    </div>
+    <button class="intro-skip intro-video-skip" id="skip-intro" type="button">SKIP INTRO <span>↗</span></button>
+    <button id="enter-platform" class="intro-enter intro-video-enter" type="button" aria-label="Enter Encyclo Quantum">ENTER <span>↗</span></button>
+  </section>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="dots" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <div class="legacy-status-compat" aria-hidden="true">
+      <span id="side-chain-dot"></span>
+      <span id="side-chain-status">Checking Elysium</span>
+      <span id="side-chain-block">Reading latest block…</span>
+    </div>
+
+    <main class="main-area">
+      <header class="topbar ares-topbar eq-global-header">
+        <div class="topbar-brand">
+          <a href="#overview" class="topbar-brand-link" data-go="overview" aria-label="Encyclo Quantum platform">
+            <img src="assets/images/encyclo-emblem-transparent.png" alt="" class="topbar-brand-mark">
+            <span class="topbar-brand-copy"><strong>ENCYCLO <em>QUANTUM</em></strong><small>QUANTUM INTELLIGENCE</small></span>
+          </a>
+        </div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span>Platform</span></button>
+          <button class="nav-item" data-view="research"><span>Research</span></button>
+          <button class="nav-item" data-view="universe"><span>Quantum Universe</span></button>
+          <button class="nav-item" data-view="organizations"><span>Ecosystem</span></button>
+          <button class="nav-item" data-view="developers"><span>Developers</span></button>
+          <button class="nav-item" data-view="elysium"><span>Network</span></button>
+          <button class="nav-item" data-view="registry"><span>Registry</span></button>
+        </nav>
+        <div class="top-actions">
+          <div class="source-status" id="source-status" aria-hidden="true" hidden><span class="status-dot pending"></span><span>QUANTUM SIGNALS · CHECKING</span></div>
+          <a class="buy-encyclo is-disabled" id="buy-encyclo" aria-disabled="true" aria-label="Buy Encyclo — contract address coming soon" title="Contract address and Uniswap network are not configured yet">
+            <span class="buy-encyclo-indicator" aria-hidden="true"></span>
+            <span>BUY ENCYCLO</span>
+            <span class="buy-encyclo-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button class="icon-btn theme-btn" id="theme-toggle" title="Switch theme" aria-label="Switch theme">◐</button>
+          <button class="icon-btn header-settings" id="open-settings" type="button" title="Connection settings" aria-label="Open connection settings">⚙</button>
+          <button class="btn btn-glass btn-sm" id="refresh-all">↻ <span>Refresh</span></button>
+        </div>
+        <span class="sr-only" id="crumb-current">Home</span>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-intro">
+          <div><div class="eyebrow label"><span class="eyebrow-line"></span> GLOBAL QUANTUM ECOSYSTEM</div>
+            <h1 class="ares-page-title ares-title-marquee" aria-label="Encyclo">
+              <span class="ares-marquee-track" aria-hidden="true">
+                <span class="ares-title-copy"><span class="ares-title-main">ENCYCLO</span></span>
+                <span class="ares-title-boundary" aria-hidden="true"></span>
+                <span class="ares-title-copy"><span class="ares-title-main">ENCYCLO</span></span>
+                <span class="ares-title-boundary" aria-hidden="true"></span>
+                <span class="ares-title-copy"><span class="ares-title-main">ENCYCLO</span></span>
+              </span>
+            </h1>
+            <p>Map the people, research, and open-source technologies shaping the next era of computation.</p>
+          </div>
+          <div class="date-chip g1"><span class="live-pulse"></span><span id="local-clock">LIVE SYSTEM</span><span class="divider-v"></span><span>ELYSIUM MAINNET</span></div>
+        </div>
+
+        <section class="hero-panel g2">
+          <div class="hero-visual">
+            <canvas class="ares-energy-field" id="ares-energy-field" aria-hidden="true"></canvas>
+            <canvas id="overview-particle-field" aria-hidden="true"></canvas>
+            <svg id="overview-network-flow" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <filter id="eq-orange-glow" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g class="eq-flow-links">
+                <path d="M105 74 C210 25 260 68 360 128"/>
+                <path d="M105 74 C72 160 100 224 155 278"/>
+                <path d="M155 278 C190 360 242 405 320 454"/>
+                <path d="M320 454 C470 500 620 490 780 452"/>
+                <path d="M780 452 C900 390 920 310 900 235"/>
+                <path d="M900 235 C920 170 900 105 830 74"/>
+                <path d="M830 74 C690 24 610 55 500 104"/>
+                <path d="M500 104 C440 190 450 310 500 405"/>
+                <path d="M500 405 C610 360 690 300 900 235"/>
+              </g>
+              <g class="eq-flow-nodes" filter="url(#eq-orange-glow)">
+                <circle cx="105" cy="74" r="3.2"/><circle cx="155" cy="278" r="3.2"/>
+                <circle cx="320" cy="454" r="3.2"/>
+                <circle cx="500" cy="405" r="3.2"/><circle cx="780" cy="452" r="3.2"/>
+                <circle cx="900" cy="235" r="3.2"/><circle cx="830" cy="74" r="3.2"/>
+              </g>
+            </svg>
+            <div class="hero-project-nodes" id="hero-project-nodes" aria-label="18 curated open-source quantum projects"></div>
+            <div class="hero-orb ares-hero-emblem" id="hero-orb-wrap" aria-label="Encyclo Quantum animated emblem"><img src="assets/images/encyclo-emblem-transparent.png" alt="Encyclo Quantum emblem"></div>
+            <div class="orbit-label label-a"><span class="orbit-dot"></span> QUBIT STATE <b>01</b></div>
+            <div class="orbit-label label-b"><span class="orbit-dot"></span> ENTANGLEMENT <b>ACTIVE</b></div>
+            <div class="orbit-label label-c"><span class="orbit-dot"></span> DATA FIELD <b>GLOBAL</b></div>
+            <div class="orbit-label label-d"><span class="orbit-dot"></span> ELYSIUM MAINNET</div>
+            <div class="orbit-label label-e"><span class="orbit-dot"></span> QUANTUM SECURITY</div>
+            <div class="orbit-label label-f"><span class="orbit-dot"></span> QUANTUM SHIELD</div>
+            <div class="orbit-label label-g"><span class="orbit-dot"></span> ALGORITHMS</div>
+            <div class="hero-coordinate mono">φ 01.618&nbsp;&nbsp; / &nbsp;&nbsp;ψ 0.707</div>
+          </div>
+          <div class="hero-glow"></div>
+        </section>
+        <div class="data-source-note" id="data-source-note">Connecting to quantum research data sources…</div>
+
+        <div class="section-kicker"><span class="live-pulse"></span> QUANTUM ECOSYSTEM · LIVE SIGNALS <span class="section-kicker-line"></span><span class="mono" id="chain-last-updated">WAITING FOR FIRST BLOCK</span></div>
+        <section class="metric-grid chain-metric-grid" aria-label="Live Elysium mainnet telemetry">
+          <article class="metric-card g2"><div class="metric-top"><span class="label">LATEST BLOCK</span><span class="metric-icon">⬡</span></div><div class="metric-value" id="metric-block">—</div><div class="metric-foot"><span class="metric-note">Verified Elysium head</span><span class="metric-state" id="metric-chain-state">Awaiting RPC</span></div><div class="metric-spark spark-four"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card g2"><div class="metric-top"><span class="label">HEAD TRANSACTIONS</span><span class="metric-icon">↗</span></div><div class="metric-value" id="metric-txs">—</div><div class="metric-foot"><span class="metric-note">Transactions in latest block</span><span class="metric-state" id="metric-txs-state">Awaiting block data</span></div><div class="metric-spark spark-one"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card g2"><div class="metric-top"><span class="label">GAS UTILIZATION</span><span class="metric-icon">ϟ</span></div><div class="metric-value" id="metric-gas">—</div><div class="metric-foot"><span class="metric-note">Latest block gas used</span><span class="metric-state" id="metric-gas-state">Awaiting block data</span></div><div class="metric-spark spark-two"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card g2"><div class="metric-top"><span class="label">RPC LATENCY</span><span class="metric-icon">◉</span></div><div class="metric-value" id="metric-rpc">—</div><div class="metric-foot"><span class="metric-note">Round-trip response time</span><span class="metric-state" id="metric-rpc-state">Awaiting RPC</span></div><div class="metric-spark spark-three"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </section>
+        <section class="chain-pulse-panel panel g2" aria-live="polite">
+          <div class="chain-pulse-heading"><div><div class="label">NETWORK PULSE</div><h3>What is happening on Elysium</h3><p>Block details are read from the Elysium Mainnet RPC. The feed records blocks observed during this browser session.</p></div><span class="chain-live-badge" id="chain-live-badge"><i></i> VERIFYING MAINNET</span></div>
+          <div class="chain-pulse-grid">
+            <div><small>BLOCK TIME</small><b id="chain-block-time">—</b></div>
+            <div><small>BLOCK TIMESTAMP</small><b id="chain-block-time-utc">—</b></div>
+            <div><small>GAS USED / LIMIT</small><b id="chain-gas-detail">—</b></div>
+            <div><small>RPC PROVIDER</small><b id="chain-provider-short">—</b></div>
+          </div>
+          <div class="block-observation-strip" id="block-observations"><span class="observation-empty">Waiting for a verified block observation…</span></div>
+        </section>
+        <section class="signal-ticker" aria-label="Live quantum and blockchain signal feed"><div class="signal-ticker-label"><span class="live-pulse"></span> FRONTIER PULSE</div><div class="signal-ticker-window"><div class="signal-ticker-track" id="live-ticker"><span>Waiting for live quantum and Elysium signals…</span></div></div></section>
+
+        <section class="overview-grid">
+          <article class="panel g2 ecosystem-panel">
+            <div class="panel-head"><div><div class="label">ECOSYSTEM MAP · INTERACTIVE FIELD</div><h3>Quantum disciplines</h3><p class="panel-subtitle">Explore the research domains. Pulses show relationships between fields; counts are calculated from the connected repository index.</p></div><span class="chip" id="discipline-index-count">LIVE INDEX · — PROJECTS</span></div>
+            <div class="discipline-map discipline-map-live" id="discipline-map">
+              <canvas id="discipline-galaxy-canvas" aria-hidden="true"></canvas>
+              <canvas id="discipline-canvas" aria-hidden="true"></canvas>
+              <div class="discipline-center"><img src="assets/images/encyclo-emblem-transparent.png" alt="Encyclo Quantum emblem"><small>ENCYCLO<br>QUANTUM</small></div>
+              <button class="discipline-node node-qml" data-discipline="qml"><i></i><b>Quantum ML</b><small>QML · hybrid learning</small><em id="discipline-count-qml">— indexed</em></button>
+              <button class="discipline-node node-algo" data-discipline="algorithms"><i></i><b>Algorithms</b><small>QAOA · VQE · Grover</small><em id="discipline-count-algorithms">— indexed</em></button>
+              <button class="discipline-node node-hw" data-discipline="hardware"><i></i><b>Hardware</b><small>Qubits · NISQ · gates</small><em id="discipline-count-hardware">— indexed</em></button>
+              <button class="discipline-node node-chem" data-discipline="chemistry"><i></i><b>Quantum chemistry</b><small>Molecules · materials</small><em id="discipline-count-chemistry">— indexed</em></button>
+              <button class="discipline-node node-crypto" data-discipline="security"><i></i><b>Quantum security</b><small>PQC · QKD</small><em id="discipline-count-security">— indexed</em></button>
+            </div>
+            <div class="discipline-live-footer"><span><i class="legend-dot purple"></i> SOFTWARE & ALGORITHMS</span><span><i class="legend-dot blue"></i> HARDWARE & SYSTEMS</span><span><i class="legend-dot mint"></i> APPLICATIONS & SECURITY</span><button class="text-link" data-go="universe">Explore the field map ↗</button></div>
+          </article>
+          <article class="panel g2 activity-panel">
+            <div class="panel-head"><div><div class="label">RESEARCH SIGNALS</div><h3>Technology watchlist</h3><span class="watch-sync-indicator" id="watch-sync-status"><i></i><b>AWAITING LIVE INDEX</b></span></div><button class="text-link" data-go="research">View all ↗</button></div>
+            <div class="watch-list" id="technology-signals"><div class="data-empty">Waiting for live quantum technology signals…</div></div>
+            <div class="watch-source">Technology signals are derived from live repository names, descriptions, and topic metadata when provided by the source API.</div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel g2 repos-panel"><div class="panel-head"><div><div class="label">OPEN-SOURCE DISCOVERY</div><h3>Research repositories</h3><span class="repo-sync-status" id="repo-sync-status" data-state="pending">AWAITING REPOSITORY INDEX</span></div><span class="source-pill" id="repo-source">SYNCING SOURCES</span></div><div class="repo-table" id="repo-table"><div class="repo-row repo-head"><span>PROJECT</span><span>LANGUAGE</span><span>STARS</span><span>UPDATED</span></div><div class="repo-empty">Waiting for live repository records from Entangle Core or GitHub Search…</div></div><div class="table-note">Repository statistics populate when the Quantum data engine API is reachable.</div></article>
+          <article class="panel g2 chain-panel"><div class="panel-head"><div><div class="label">BLOCKCHAIN LAYER</div><h3>Elysium Mainnet</h3></div><span class="chain-badge" id="chain-badge"><i></i> VERIFYING</span></div><div class="chain-identity"><div class="elysium-mark">⬡</div><div><b>Elysium Mainnet</b><small>Kinetiq L2 · Arbitrum Orbit · HyperEVM</small></div></div><div class="chain-stats"><div><small>CHAIN ID</small><b>99901</b></div><div><small>NATIVE TOKEN</small><b>HYPE</b></div><div><small>LATEST BLOCK</small><b id="chain-block-small">—</b></div></div><div class="chain-actions"><a href="https://elysium.kinetiq.xyz/explorer" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Open explorer ↗</a><button class="btn btn-pri btn-sm" id="add-chain-inline">Add network</button></div><div class="chain-foot" id="chain-foot">Read-only RPC check · no wallet required</div></article>
+        </section>
+        <div class="section-kicker eda-kicker"><span class="live-pulse"></span> QUANTUM ECOSYSTEM EDA · EXPLORATORY DATA ANALYSIS <span class="section-kicker-line"></span><span class="mono" id="eda-scope-note">WAITING FOR REPOSITORY INDEX</span></div>
+        <section class="eda-kpi-grid" aria-label="Quantum ecosystem sample metrics">
+          <article class="eda-kpi panel g2"><div><span>TRACKED PROJECTS</span><b id="eda-repo-count">—</b><small>Curated GitHub sample</small></div><i>⌘</i></article>
+          <article class="eda-kpi panel g2"><div><span>COMBINED STARS</span><b id="eda-star-total">—</b><small>Across tracked repositories</small></div><i>★</i></article>
+          <article class="eda-kpi panel g2"><div><span>ACTIVE · 30 DAYS</span><b id="eda-active-30d">—</b><small>Repositories with recent pushes</small></div><i>↗</i></article>
+          <article class="eda-kpi panel g2"><div><span>FORKS</span><b id="eda-fork-total">—</b><small>Community copies in the sample</small></div><i>⑂</i></article>
+        </section>
+
+        <section class="eda-grid">
+          <article class="panel g2 eda-panel">
+            <div class="panel-head"><div><div class="label">OPEN-SOURCE LANDSCAPE · GITHUB REST</div><h3>What is the ecosystem built with?</h3><p class="panel-subtitle">Language and research-domain distributions from the tracked repository sample.</p></div><span class="source-pill">LIVE METADATA</span></div>
+            <div class="eda-chart-grid">
+              <div class="eda-chart-block"><div class="eda-chart-title"><b>LANGUAGE MIX</b><small>Primary language per repository</small></div><div id="eda-language-chart" class="eda-bars"><div class="data-empty">Waiting for GitHub metadata…</div></div></div>
+              <div class="eda-chart-block"><div class="eda-chart-title"><b>RESEARCH DOMAINS</b><small>Keyword classification · multi-label</small></div><div id="eda-domain-chart" class="eda-bars"><div class="data-empty">Waiting for quantum project metadata…</div></div></div>
+            </div>
+            <div class="eda-license-row"><div><b>LICENSE MIX</b><small>Repository license metadata</small></div><div id="eda-license-list" class="eda-license-list"><span>Waiting for GitHub metadata…</span></div></div>
+            <p class="eda-footnote">Scope: tracked repositories only. A repository can match multiple research domains, so domain totals are not mutually exclusive.</p>
+          </article>
+          <article class="panel g2 eda-panel">
+            <div class="panel-head"><div><div class="label">PUBLICATION SIGNALS · OPENALEX</div><h3>Research literature snapshot</h3><p class="panel-subtitle">Recent records returned by quantum computing, QEC, and QML searches.</p></div><span class="source-pill" id="paper-source">OPENALEX · SYNCING</span></div>
+            <div class="paper-kpi-row"><div><small>RETURNED RECORDS</small><b id="eda-paper-count">—</b></div><div><small>CITATIONS IN SAMPLE</small><b id="eda-citation-sum">—</b></div><div><small>OPEN ACCESS SHARE</small><b id="eda-open-access">—</b></div></div>
+            <div class="eda-chart-title"><b>PUBLICATION YEARS</b><small>Year distribution within returned search sample</small></div>
+            <div id="eda-publication-chart" class="eda-columns"><div class="data-empty">Waiting for OpenAlex research records…</div></div>
+            <div id="publication-feed" class="publication-feed"><div class="data-empty">Recent scholarly publications will appear when OpenAlex responds.</div></div>
+            <p class="eda-footnote" id="paper-scope-note">OpenAlex results are a search sample, not a complete count of all quantum publications.</p>
+          </article>
+        </section>
+
+        <section class="eda-grid eda-grid-bottom">
+          <article class="panel g2 benchmark-panel">
+            <div class="panel-head"><div><div class="label">DATASETS & BENCHMARKS</div><h3>Research tools worth tracking</h3><p class="panel-subtitle">Open projects for synthetic datasets, execution traces, simulation, and error mitigation.</p></div><span class="chip">OPEN-SOURCE INDEX</span></div>
+            <div id="benchmark-directory" class="benchmark-grid"><div class="data-empty">Loading benchmark and dataset references…</div></div>
+            <p class="eda-footnote">Encyclo Quantum links to upstream projects and displays their descriptions. It does not copy or redistribute their datasets or source code.</p>
+          </article>
+          <article class="panel g2 repo-pulse-panel">
+            <div class="panel-head"><div><div class="label">DEVELOPMENT MOMENTUM</div><h3>Recent project activity</h3><p class="panel-subtitle">Latest repository push timestamps in the tracked sample.</p></div><span class="source-pill">GITHUB · PUSHED AT</span></div>
+            <div class="eda-chart-title"><b>RECENT PUSHES · 6 MONTHS</b><small>Repositories grouped by last push month</small></div>
+            <div id="eda-activity-chart" class="eda-columns eda-activity-columns"><div class="data-empty">Waiting for GitHub push metadata…</div></div>
+            <div id="repo-pulse-feed" class="repo-pulse-feed"><div class="data-empty">Recent project activity will appear here.</div></div>
+          </article>
+        </section>
+        <section class="field-brief-panel panel g2">
+          <div class="panel-head"><div><div class="label">QUANTUM FIELD BRIEFING · KNOWLEDGE LAYER</div><h3>Understand the technologies behind the signal.</h3><p class="panel-subtitle">A compact field guide connecting fundamental concepts with the open-source tools and research areas tracked above.</p></div><span class="chip">6 KNOWLEDGE DOMAINS</span></div>
+          <div class="field-brief-grid">
+            <article class="field-brief-card"><span class="field-brief-index">01 / FOUNDATIONS</span><div class="field-brief-glyph">|ψ⟩</div><h4>Qubits & measurement</h4><p>A qubit is a quantum two-level system. Superposition describes its state before measurement; measurement produces a classical outcome according to the state probabilities.</p><div class="field-tags"><i>Qiskit</i><i>Cirq</i><i>Q#</i></div></article>
+            <article class="field-brief-card"><span class="field-brief-index">02 / ALGORITHMS</span><div class="field-brief-glyph">∑</div><h4>Quantum algorithms</h4><p>Quantum circuits combine gates, entanglement, and measurement. Grover, Shor, QAOA, and VQE represent different algorithmic ideas and problem settings.</p><div class="field-tags"><i>QAOA</i><i>VQE</i><i>Grover</i></div></article>
+            <article class="field-brief-card"><span class="field-brief-index">03 / RELIABILITY</span><div class="field-brief-glyph">⟲</div><h4>Noise & error correction</h4><p>Real devices are noisy. Error mitigation estimates cleaner results; quantum error correction encodes logical information across physical qubits to detect and correct errors.</p><div class="field-tags"><i>Mitiq</i><i>Stim</i><i>Qiskit Aer</i></div></article>
+            <article class="field-brief-card"><span class="field-brief-index">04 / APPLICATIONS</span><div class="field-brief-glyph">◇</div><h4>QML & chemistry</h4><p>Hybrid quantum-classical workflows explore trainable circuits, quantum kernels, molecular Hamiltonians, and candidate problems in chemistry and materials science.</p><div class="field-tags"><i>PennyLane</i><i>Qiskit Nature</i><i>OpenFermion</i></div></article>
+            <article class="field-brief-card"><span class="field-brief-index">05 / PROCESSORS</span><div class="field-brief-glyph">▦</div><h4>Hardware & simulation</h4><p>Superconducting circuits, trapped ions, neutral atoms, and photonics are distinct physical approaches. Simulators help test circuits before hardware execution.</p><div class="field-tags"><i>CUDA-Q</i><i>qsim</i><i>Amazon Braket</i></div></article>
+            <article class="field-brief-card"><span class="field-brief-index">06 / SECURITY</span><div class="field-brief-glyph">⌑</div><h4>Post-quantum security</h4><p>Post-quantum cryptography is classical cryptography designed to resist quantum-capable attackers. It is related to, but different from, quantum computing and QKD.</p><div class="field-tags"><i>liboqs</i><i>PQC</i><i>QKD</i></div></article>
+          </div>
+          <div class="field-brief-bottom"><span><i class="live-pulse"></i> KNOWLEDGE NOTES</span><span>Concept descriptions are educational summaries, not live experimental measurements.</span><a href="https://github.com/qosf/awesome-quantum-software" target="_blank" rel="noopener">Explore the QOSF software map ↗</a></div>
+        </section>
+
+        <section class="research-pipeline panel g2">
+          <div class="panel-head"><div><div class="label">RESEARCH-TO-VERIFICATION PIPELINE</div><h3>From an idea to an auditable research record.</h3><p class="panel-subtitle">Encyclo Quantum connects public research discovery with a future Elysium-based provenance layer.</p></div><span class="chip">PLATFORM MODEL</span></div>
+          <div class="pipeline-track">
+            <div class="pipeline-step"><span>01</span><b>Research question</b><small>Paper · hypothesis · dataset</small></div><i class="pipeline-link">→</i>
+            <div class="pipeline-step"><span>02</span><b>Quantum workflow</b><small>Algorithm · framework</small></div><i class="pipeline-link">→</i>
+            <div class="pipeline-step"><span>03</span><b>Simulation / QPU</b><small>Backend · noise · results</small></div><i class="pipeline-link">→</i>
+            <div class="pipeline-step"><span>04</span><b>Benchmark</b><small>Metrics · reproducibility</small></div><i class="pipeline-link">→</i>
+            <div class="pipeline-step pipeline-elysium"><span>05</span><b>Elysium record</b><small>Hash · timestamp · attestation</small></div>
+          </div>
+          <p class="eda-footnote">This is the intended Encyclo Quantum workflow. The Elysium research-registry contract is not deployed yet; the current app only reads mainnet telemetry and does not submit research records.</p>
+        </section>
+
+        <div class="research-source-footer"><span>DATA SOURCES</span><a href="https://github.com/qosf/awesome-quantum-software" target="_blank" rel="noopener">QOSF Open Quantum Software ↗</a><a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex Works API ↗</a><a href="https://github.com/QSBench" target="_blank" rel="noopener">QSBench ↗</a><a href="https://github.com/GBisi/qsimbench" target="_blank" rel="noopener">QSimBench ↗</a><span>GitHub metadata refreshed through local API proxy</span></div>
+
+        <footer class="app-footer"><span>ENCYCLO QUANTUM / INTELLIGENCE NETWORK</span><span>DATA ENGINE: ENTANGLE CORE / GITHUB / OPENALEX · NETWORK: ELYSIUM</span><span>DESIGN SYSTEM: JARVIS AURORA</span></footer>
+      </section>
+
+      <section class="view" id="view-research">
+        <div class="page-heading"><div><div class="eyebrow label">DISCOVER THE FIELD</div><h1>Research <em class="grad">explorer.</em></h1><p>Browse open-source repositories contributing to quantum computing, algorithms, hardware, and applications.</p></div><div class="page-heading-actions"><input class="search-field" id="repo-search" placeholder="Search projects, topics, languages…"><button class="btn btn-glass btn-sm" id="research-refresh">↻ Refresh</button></div></div>
+        <div class="research-filters"><span class="filter-pill active">All disciplines</span><span class="filter-pill">Quantum algorithms</span><span class="filter-pill">Quantum ML</span><span class="filter-pill">Hardware</span><span class="filter-pill">Simulation</span><span class="filter-pill">Cryptography</span></div>
+        <div class="research-grid" id="research-grid"><div class="data-empty">Loading live quantum repositories from Entangle Core / GitHub…</div></div>
+        <div class="data-disclaimer">Repository records and counts are populated from live Entangle Core or GitHub Search results. They are not locally hard-coded sample data.</div>
+      </section>
+
+      <section class="view" id="view-universe">
+        <div class="page-heading universe-page-heading"><div><div class="eyebrow label">INTERACTIVE QUANTUM FIELD GUIDE</div><h1>Explore the <em class="grad">quantum universe.</em></h1><p>This is a map of the technologies behind quantum computing — not a space game or a physical universe. Select a field to see what it does, which methods it uses, and which real open-source projects are indexed in Encyclo Quantum.</p></div><span class="chip">6 RESEARCH DOMAINS · LIVE PROJECT INDEX</span></div>
+        <div class="universe-stat-row"><div><small>INDEXED PROJECTS</small><b id="universe-project-count">—</b></div><div><small>RESEARCH GROUPS</small><b id="universe-org-count">—</b></div><div><small>CONTRIBUTOR SAMPLE</small><b id="universe-dev-count">—</b></div><div><small>ELYSIUM MAINNET</small><b id="universe-block-stat">WAITING FOR RPC</b></div></div>
+        <div class="universe-explorer-grid">
+          <div class="universe-stage g2" id="universe-stage">
+            <canvas id="universe-galaxy-canvas" aria-hidden="true"></canvas>
+            <canvas id="universe-field-canvas" aria-hidden="true"></canvas>
+            <div class="universe-nebula nebula-one"></div><div class="universe-nebula nebula-two"></div>
+            <div class="universe-core" aria-label="Encyclo Quantum knowledge core"><img src="assets/images/encyclo-emblem-transparent.png" alt="Encyclo Quantum emblem"><small>ENCYCLO<br>QUANTUM</small></div>
+            <button class="universe-node un-1" data-discipline="algorithms"><span class="node-index">01</span><b>Algorithms</b><small>QAOA · VQE · Grover · Shor</small><i class="node-signal"></i></button>
+            <button class="universe-node un-2" data-discipline="qml"><span class="node-index">02</span><b>Quantum machine learning</b><small>QML · hybrid models</small><i class="node-signal"></i></button>
+            <button class="universe-node un-3" data-discipline="hardware"><span class="node-index">03</span><b>Hardware & qubits</b><small>Superconducting · trapped ion</small><i class="node-signal"></i></button>
+            <button class="universe-node un-4" data-discipline="simulation"><span class="node-index">04</span><b>Simulation</b><small>State vectors · tensor networks</small><i class="node-signal"></i></button>
+            <button class="universe-node un-5" data-discipline="chemistry"><span class="node-index">05</span><b>Quantum chemistry</b><small>Molecular systems · materials</small><i class="node-signal"></i></button>
+            <button class="universe-node un-6" data-discipline="security"><span class="node-index">06</span><b>Quantum security</b><small>PQC · QKD · cryptanalysis</small><i class="node-signal"></i></button>
+            <div class="universe-stage-label"><span class="live-pulse"></span> INTERACTIVE KNOWLEDGE MAP <span>SELECT A NODE TO INSPECT</span></div>
+            <div class="universe-axis-label">CONCEPTUAL RELATIONSHIPS · NOT MEASURED CAUSAL LINKS</div>
+          </div>
+          <aside class="universe-inspector panel g2" id="universe-inspector" aria-live="polite">
+            <div class="inspector-kicker"><span class="live-pulse"></span> FIELD INSPECTOR <span id="universe-inspector-index">01 / 06</span></div>
+            <div class="inspector-icon" id="universe-inspector-icon">⌘</div>
+            <h2 id="universe-inspector-title">Quantum algorithms</h2>
+            <p id="universe-inspector-description">Algorithms are the instructions that make a quantum processor useful. They translate a problem into quantum circuits, measurements, and classical optimization steps.</p>
+            <div class="inspector-methods" id="universe-inspector-methods"><span>QAOA</span><span>VQE</span><span>Grover</span><span>Shor</span></div>
+            <div class="inspector-project-heading"><span>RELATED OPEN-SOURCE PROJECTS</span><b id="universe-related-count">INDEX PREVIEW</b></div>
+            <div class="universe-related-projects" id="universe-related-projects"><div class="related-empty">Connect a research source to populate related projects.</div></div>
+          </aside>
+        </div>
+        <div class="universe-bottom-grid">
+          <article class="panel g2 universe-activity-panel"><div class="panel-head"><div><div class="label">FRONTIER SIGNALS</div><h3>Research moving across the map</h3><p class="panel-subtitle">Recent repository updates from the connected quantum project index.</p></div><span class="source-pill" id="universe-signal-source">WAITING FOR SOURCE</span></div><div class="universe-research-feed" id="universe-research-feed"><div class="data-empty">Live research signals will appear when a data source responds.</div></div></article>
+          <article class="panel g2 universe-guide-panel"><div class="label">HOW TO READ THIS MAP</div><h3>Fields, methods & open-source tools</h3><p>Quantum computing is a stack of connected research areas. Algorithms need hardware or simulators to run; machine-learning and chemistry workloads use those algorithms; security research studies both quantum-safe cryptography and quantum information protocols.</p><div class="guide-steps"><div><b>01</b><span><strong>Select a node</strong><small>Open the field inspector and see its role.</small></span></div><div><b>02</b><span><strong>Check linked projects</strong><small>Related projects come from GitHub / Entangle records, not invented rankings.</small></span></div><div><b>03</b><span><strong>Follow Elysium activity</strong><small>The mainnet telemetry is a separate blockchain layer for verifiable research records.</small></span></div></div><a class="text-link" href="https://elysium.kinetiq.xyz/explorer" target="_blank" rel="noopener">Open Elysium block explorer ↗</a></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-organizations">
+        <div class="page-heading"><div><div class="eyebrow label">RESEARCH LANDSCAPE</div><h1>Organizations <em class="grad">& labs.</em></h1><p>Explore institutions and open-source organizations contributing to quantum technologies.</p></div><span class="source-pill">QUANTUM DATA ENGINE</span></div>
+        <div class="organization-grid" id="organization-grid"><div class="data-empty">Loading live quantum organizations from Entangle Core / GitHub…</div></div>
+        <div class="data-disclaimer">Organizations shown here are loaded from live Entangle Core or GitHub Search results.</div>
+      </section>
+
+      <section class="view" id="view-developers">
+        <div class="page-heading"><div><div class="eyebrow label">GLOBAL COLLABORATION GRAPH</div><h1>Developer <em class="grad">network.</em></h1><p>Understand how researchers and open-source contributors connect across projects.</p></div><span class="chip">NETWORK ANALYSIS</span></div>
+        <div class="network-panel g2"><div class="panel-head"><div><div class="label">COLLABORATION GRAPH</div><h3>People, projects & communities</h3></div><span class="source-pill" id="network-source">CHECKING GRAPH API</span></div><div class="network-visual"><svg viewBox="0 0 900 430" class="network-svg"><g class="network-edges"><path d="M450 210 L230 95 M450 210 L660 88 M450 210 L720 280 M450 210 L220 330 M450 210 L450 55 M230 95 L660 88 M660 88 L720 280 M720 280 L220 330 M220 330 L230 95 M450 55 L720 280 M450 55 L220 330"/></g><g class="network-nodes"><circle cx="450" cy="210" r="37" class="n-main"/><circle cx="230" cy="95" r="22"/><circle cx="660" cy="88" r="25"/><circle cx="720" cy="280" r="18"/><circle cx="220" cy="330" r="26"/><circle cx="450" cy="55" r="17"/><circle cx="340" cy="155" r="10"/><circle cx="565" cy="160" r="11"/><circle cx="575" cy="290" r="9"/><circle cx="340" cy="280" r="8"/></g><g class="network-labels"><text x="450" y="216" text-anchor="middle">ENCYCLO</text><text x="230" y="65" text-anchor="middle">Qiskit</text><text x="660" y="55" text-anchor="middle">Cirq</text><text x="720" y="317" text-anchor="middle">QML</text><text x="220" y="375" text-anchor="middle">QuTiP</text><text x="450" y="25" text-anchor="middle">VQE</text></g></svg></div><div class="developer-live-list" id="developer-live-list" aria-label="Quantum developers from GitHub"><div class="developer-empty">Waiting for live GitHub developer search…</div></div><div class="network-legend"><span><i class="legend-dot purple"></i> ORGANIZATIONS</span><span><i class="legend-dot blue"></i> REPOSITORIES</span><span><i class="legend-dot mint"></i> CONTRIBUTORS</span></div></div>
+        <div class="data-disclaimer" id="network-disclaimer">The map uses the Entangle Core contributor graph when available. Otherwise, its fallback layout is illustrative and is not presented as measured collaboration data. Developer profiles below are fetched from GitHub.</div>
+      </section>
+
+      <section class="view" id="view-elysium">
+        <div class="page-heading"><div><div class="eyebrow label">ON-CHAIN CONNECTIVITY</div><h1>Elysium <em class="grad">network.</em></h1><p>Live mainnet monitoring and wallet network configuration for Encyclo Quantum.</p></div><button class="btn btn-pri" id="add-chain-page">Add Elysium to wallet ↗</button></div>
+        <div class="chain-hero g2"><div class="chain-hero-mark">⬡</div><div><span class="chain-badge" id="chain-badge-page"><i></i> VERIFYING RPC</span><h2>Elysium Mainnet</h2><p>Kinetiq-built Arbitrum Orbit L2 settling to HyperEVM. Native gas asset: HYPE.</p></div><a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Network documentation ↗</a></div>
+        <div class="chain-detail-grid"><article class="panel g2"><div class="label">NETWORK PARAMETERS</div><div class="detail-row"><span>Network name</span><b>Elysium Mainnet</b></div><div class="detail-row"><span>Chain ID</span><b>99901</b></div><div class="detail-row"><span>Native gas token</span><b>HYPE · 18 decimals</b></div><div class="detail-row"><span>RPC endpoint</span><b class="mono small-value">triport.io/public/elysium</b></div><div class="detail-row"><span>WebSocket</span><b class="mono small-value">wss endpoint available via provider</b></div><div class="detail-row"><span>Explorer</span><a href="https://elysium.kinetiq.xyz/explorer" target="_blank" rel="noopener">elysium.kinetiq.xyz/explorer ↗</a></div></article><article class="panel g2"><div class="label">LIVE RPC TELEMETRY</div><div class="block-number" id="chain-block-large">—</div><div class="metric-note">Latest block returned by public RPC</div><div class="rpc-telemetry"><div><span>RPC latency</span><b id="rpc-latency">—</b></div><div><span>Provider</span><b id="rpc-provider">Triport public RPC</b></div><div><span>Last checked</span><b id="rpc-checked">—</b></div><div><span>Network status</span><b id="rpc-status">Checking…</b></div></div><button class="btn btn-glass btn-sm" id="refresh-chain">↻ Check RPC again</button></article></div>
+        <div class="data-disclaimer">The dashboard reads the latest block, transaction count, gas usage, and timestamps from Elysium Mainnet RPC. RPC head data is not a proof of settlement finality. No Encyclo Quantum research-registry contract has been deployed by this preview.</div>
+      </section>
+
+      <section class="view" id="view-registry">
+        <div class="page-heading"><div><div class="eyebrow label">VERIFIABLE RESEARCH RECORDS</div><h1>Research <em class="grad">registry.</em></h1><p>A future on-chain registry for research references, dataset fingerprints, and contributor attestations.</p></div><span class="source-pill">PLANNED MODULE</span></div>
+        <div class="registry-hero g2"><div class="registry-symbol">▤</div><div><span class="chain-badge pending"><i></i> CONTRACT NOT CONFIGURED</span><h2>Verification layer is not deployed yet.</h2><p>This interface is a preparation module. No Encyclo Quantum registry contract has been deployed yet.</p><a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener" class="text-link">Elysium developer guide ↗</a></div></div>
+        <div class="registry-grid"><article class="panel g2"><div class="label">PLANNED RECORD TYPES</div><div class="registry-row"><b>Research reference</b><span>Publication URI + content hash</span></div><div class="registry-row"><b>Dataset fingerprint</b><span>Dataset version + checksum</span></div><div class="registry-row"><b>Experiment attestation</b><span>Method metadata + result hash</span></div><div class="registry-row"><b>Contributor record</b><span>Wallet signature + profile reference</span></div></article><article class="panel g2"><div class="label">DEPLOYMENT CHECKLIST</div><div class="check-row"><i class="check-done">✓</i><span>Elysium network configuration</span></div><div class="check-row"><i class="check-done">✓</i><span>Read-only RPC status monitor</span></div><div class="check-row"><i class="check-pending">○</i><span>Define registry contract schema</span></div><div class="check-row"><i class="check-pending">○</i><span>Security review & testnet deployment</span></div><div class="check-row"><i class="check-pending">○</i><span>Mainnet deployment & verification</span></div></article></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog class="settings-dialog g3" id="settings-dialog"><form method="dialog" class="dialog-head"><div><div class="label">CONNECTION SETTINGS</div><h3>Data sources</h3></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></form><div class="settings-body"><label>Quantum data engine API base URL<input id="api-url-input" type="url" spellcheck="false"></label><small>Entangle Core is the preferred source. Live GitHub Search is the fallback when its analytics API is offline.</small><label>Elysium Mainnet RPC URL<input id="rpc-url-input" type="url" spellcheck="false"></label><small>Elysium Mainnet · Chain ID 99901 · HYPE gas. Default RPC: https://triport.io/public/elysium. For keyed providers, configure .env so API keys stay server-side.</small><div class="dialog-actions"><button class="btn btn-glass" id="reset-settings" type="button">Reset defaults</button><button class="btn btn-pri" id="save-settings" type="button">Save & reconnect</button></div></div></dialog>
+
+  <script src="https://cdn.jsdelivr.net/gh/fls-dev/JARVIS_Admin_Dashboard@main/templates/aurora/assets/js/core.js"></script>
+  <script src="assets/js/quantum-background.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/token-config.js"></script>
+  <script src="assets/js/ares-motion.js"></script>
+  <script src="assets/js/encyclo-motion.js"></script>
+</body>
+</html>

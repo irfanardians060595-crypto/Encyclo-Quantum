@@ -1,0 +1,14 @@
+{
+  "name": "encyclo-quantum",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Encyclo Quantum \u2014 Hybrid Quantum cinematic landing page and unified top-navigation workspace redesign",
+  "scripts": {
+    "start": "node ares-server.mjs",
+    "check": "node --check ares-server.mjs && node --check assets/js/app.js && node --check assets/js/config.js && node --check assets/js/quantum-background.js && node --check assets/js/token-config.js && node --check assets/js/ares-motion.js && node --check api/healthz.js && node --check api/proxy/[...path].js && node --check \"api/proxy/github/curated.js\" && node --check \"api/proxy/research/papers.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -6,7 +6,7 @@
   const number = value => Number.isFinite(Number(value)) ? new Intl.NumberFormat('en-US').format(Number(value)) : '—';
   const state = {
     api: 'pending', rpc: 'pending', apiBase: cfg.entangleApiBase, rpcUrl: cfg.elysiumRpc,
-    lastBlock: null, lastBlockDetail: null, blockHistory: [], latency: null, githubTokenHint: false, source: 'checking',
+    lastBlock: null, lastBlockDetail: null, blockHistory: [], latency: null, rpcPromise: null, rpcRetryTimer: null, rpcRetryAttempt: 0, githubTokenHint: false, source: 'checking',
     repoRows: [], orgRows: [], devRows: [], paperRows: [], paperSource: 'offline', dataSource: 'offline', quantumCanvasFrames: [], selectedDiscipline: 'algorithms'
   };
 
@@ -1120,19 +1120,32 @@
     return result;
   }
 
-  async function loadElysium() {
+  async function performElysiumCheck() {
     setChainStatus('pending', 'Checking Elysium Mainnet · 99901');
     const started = performance.now();
     try {
-      // Verify network identity and read the head block from the same configured RPC.
-      const [chainResult, latestResult] = await Promise.all([
-        rpc('eth_chainId'), rpc('eth_getBlockByNumber', ['latest', false])
-      ]);
+      // Fetch chain identity + latest block through one verified RPC transaction.
+      // The proxy validates each provider once, then returns a consistent payload.
+      let snapshot = {};
+      if (state.rpcUrl === cfg.elysiumRpc && cfg.elysiumRpcProxy) {
+        const snapshotResult = await rpc('ares_getVerifiedLatestBlock');
+        snapshot = snapshotResult?.result || {};
+      } else {
+        // Preserve support for user-supplied RPC endpoints that do not expose our proxy method.
+        const [chainResult, latestResult] = await Promise.all([
+          rpc('eth_chainId'), rpc('eth_getBlockByNumber', ['latest', false])
+        ]);
+        const chainHex = chainResult?.result;
+        snapshot = {
+          chainId: typeof chainHex === 'string' ? parseInt(chainHex, 16) : Number(chainHex),
+          block: latestResult?.result,
+          previousBlock: null
+        };
+      }
       const rpcLatency = Math.round(performance.now() - started);
-      const chainHex = chainResult?.result;
-      const chainId = typeof chainHex === 'string' ? parseInt(chainHex, 16) : Number(chainHex);
+      const chainId = Number(snapshot.chainId);
       if (chainId !== cfg.elysiumChainId) throw new Error(`Wrong network returned chain ID ${chainId}; expected 99901`);
-      const block = latestResult?.result;
+      const block = snapshot.block;
       if (!block || !block.number) throw new Error('RPC did not return the latest block object');
       const blockNumber = parseHex(block.number);
       const timestamp = parseHex(block.timestamp);
@@ -1142,12 +1155,9 @@
       if (![blockNumber, timestamp].every(Number.isFinite)) throw new Error('Latest block contains invalid number or timestamp fields');
 
       let blockTimeSeconds = null;
-      if (blockNumber > 0) {
-        try {
-          const previousResult = await rpc('eth_getBlockByNumber', [`0x${(blockNumber - 1).toString(16)}`, false]);
-          const previousTime = parseHex(previousResult?.result?.timestamp);
-          if (Number.isFinite(previousTime) && timestamp > previousTime) blockTimeSeconds = timestamp - previousTime;
-        } catch (previousError) { console.info('[ARES] Previous block timestamp unavailable:', previousError.message); }
+      const previousTime = parseHex(snapshot.previousBlock?.timestamp);
+      if (Number.isFinite(previousTime) && timestamp > previousTime) {
+        blockTimeSeconds = timestamp - previousTime;
       }
 
       state.lastBlock = blockNumber;
@@ -1203,6 +1213,43 @@
       updateLiveTicker();
       return false;
     }
+  }
+
+  // Single-flight RPC polling prevents startup, interval, visibility and manual
+  // refresh events from creating overlapping requests. Failed cold starts retry
+  // independently of the other dashboard data sources.
+  function loadElysium() {
+    if (state.rpcPromise) return state.rpcPromise;
+    if (state.rpcRetryTimer) {
+      clearTimeout(state.rpcRetryTimer);
+      state.rpcRetryTimer = null;
+    }
+    state.rpcPromise = performElysiumCheck()
+      .then(online => {
+        if (online) {
+          state.rpcRetryAttempt = 0;
+        } else {
+          const delay = Math.min(30000, 2000 * (2 ** Math.min(state.rpcRetryAttempt, 4)));
+          state.rpcRetryAttempt += 1;
+          state.rpcRetryTimer = setTimeout(() => {
+            state.rpcRetryTimer = null;
+            if (!document.hidden) loadElysium();
+          }, delay);
+        }
+        return online;
+      })
+      .catch(error => {
+        console.warn('[ENCYCLO] Unexpected Elysium polling error:', error);
+        const delay = Math.min(30000, 2000 * (2 ** Math.min(state.rpcRetryAttempt, 4)));
+        state.rpcRetryAttempt += 1;
+        state.rpcRetryTimer = setTimeout(() => {
+          state.rpcRetryTimer = null;
+          if (!document.hidden) loadElysium();
+        }, delay);
+        return false;
+      })
+      .finally(() => { state.rpcPromise = null; });
+    return state.rpcPromise;
   }
 
   async function addElysium() {
@@ -2353,10 +2400,39 @@
     const clock = () => { $('#local-clock').textContent = new Date().toLocaleDateString(undefined, { weekday: 'short', day: '2-digit', month: 'short' }).toUpperCase() + ' · LIVE'; };
     clock();
     setInterval(clock, 60000);
-    await Promise.all([loadEntangle(), loadElysium(), loadResearchPapers()]);
-    setInterval(loadElysium, 10000);
+    // Start chain polling immediately. Research/GitHub APIs can be slow or
+    // temporarily unavailable and must never delay the first Elysium read.
+    loadElysium();
+    setInterval(() => {
+      if (!document.hidden) loadElysium();
+    }, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !state.lastBlock) loadElysium();
+    });
+    window.addEventListener('online', () => loadElysium());
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) loadElysium();
+    });
+
+    await Promise.allSettled([loadEntangle(), loadResearchPapers()]);
     setInterval(loadEntangle, 300000);
     setInterval(loadResearchPapers, 1800000);
   }
-  document.addEventListener('DOMContentLoaded', init);
+  let appInitStarted = false;
+  const startApp = () => {
+    if (appInitStarted) return;
+    appInitStarted = true;
+    init().catch(error => {
+      console.error('[ENCYCLO] Application initialization failed:', error);
+      const foot = document.querySelector('#chain-foot');
+      if (foot) foot.textContent = `Initialization error: ${error?.message || 'unknown error'}`;
+      // Keep the chain connection recoverable even if a non-chain UI initializer fails.
+      setTimeout(() => { if (!document.hidden) loadElysium(); }, 1500);
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startApp, { once: true });
+  } else {
+    startApp();
+  }
 })();

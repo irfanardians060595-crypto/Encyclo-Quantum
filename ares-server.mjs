@@ -307,7 +307,7 @@ async function proxyElysium(req, res) {
   }
   let payload;
   try { payload = JSON.parse(raw || '{}'); } catch { res.writeHead(400); res.end('Invalid JSON'); return; }
-  const allowedMethods = new Set(['eth_chainId', 'eth_blockNumber', 'net_version', 'eth_syncing', 'eth_getBlockByNumber']);
+  const allowedMethods = new Set(['ares_getVerifiedLatestBlock', 'eth_chainId', 'eth_blockNumber', 'net_version', 'eth_syncing', 'eth_getBlockByNumber']);
   if (!allowedMethods.has(payload.method)) { res.writeHead(403); res.end('RPC method is not enabled in this read-only preview'); return; }
 
   let lastError = null;
@@ -331,6 +331,32 @@ async function proxyElysium(req, res) {
       }
       if (payload.method === 'eth_chainId') {
         sendJson(res, 200, { jsonrpc: '2.0', id: payload.id, result: '0x1863d' }, { 'X-Ares-Rpc-Provider': provider.name });
+        return;
+      }
+      if (payload.method === 'ares_getVerifiedLatestBlock') {
+        const latestResponse = await request({ jsonrpc: '2.0', id: 'ares-latest', method: 'eth_getBlockByNumber', params: ['latest', false] });
+        if (!latestResponse.ok) throw new Error(`${provider.name} latest-block request returned HTTP ${latestResponse.status}`);
+        const latestText = await latestResponse.text();
+        let latestBody;
+        try { latestBody = JSON.parse(latestText); } catch { throw new Error(`${provider.name} latest-block response was invalid JSON`); }
+        if (latestBody?.error || !latestBody?.result?.number) throw new Error(`${provider.name} did not return a valid latest block`);
+        const latestBlock = latestBody.result;
+        const latestNumber = Number.parseInt(latestBlock.number, 16);
+        let previousBlock = null;
+        if (Number.isFinite(latestNumber) && latestNumber > 0) {
+          const previousTag = `0x${(latestNumber - 1).toString(16)}`;
+          const previousResponse = await request({ jsonrpc: '2.0', id: 'ares-previous', method: 'eth_getBlockByNumber', params: [previousTag, false] });
+          if (previousResponse.ok) {
+            try {
+              const previousBody = JSON.parse(await previousResponse.text());
+              if (!previousBody?.error) previousBlock = previousBody?.result || null;
+            } catch { /* previous-block timing is optional */ }
+          }
+        }
+        sendJson(res, 200, {
+          jsonrpc: '2.0', id: payload.id,
+          result: { chainId: 99901, block: latestBlock, previousBlock, provider: provider.name }
+        }, { 'X-Ares-Rpc-Provider': provider.name });
         return;
       }
       const upstream = await request(payload);

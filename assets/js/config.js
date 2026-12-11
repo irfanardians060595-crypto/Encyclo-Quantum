@@ -5,13 +5,13 @@
     entangleApiBase: 'https://entangle-api.blueplant-079c08a7.spaincentral.azurecontainerapps.io/api/v1',
     entangleProxyBase: `${base}/proxy/entangle`,
     githubApiBase: `${base}/proxy/github`,
-    elysiumRpc: 'https://triport.io/public/elysium',
-    elysiumRpcProxy: `${base}/proxy/elysium`,
-    elysiumPublicRpc: 'https://triport.io/public/elysium',
-    elysiumFallbackRpc: 'https://rpc.elysium.kinetiq.xyz',
-    elysiumChainId: 99901,
-    elysiumChainHex: '0x1863d',
-    elysiumNativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 },
-    elysiumExplorer: 'https://elysium.kinetiq.xyz/explorer'
+    robinhoodRpc: 'https://rpc.mainnet.chain.robinhood.com',
+    robinhoodRpcProxy: `${base}/proxy/robinhood`,
+    robinhoodPublicRpc: 'https://rpc.mainnet.chain.robinhood.com',
+    robinhoodFallbackRpc: 'https://rpc.mainnet.chain.robinhood.com',
+    robinhoodChainId: 4663,
+    robinhoodChainHex: '0x1237',
+    robinhoodNativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+    robinhoodExplorer: 'https://robinhoodchain.blockscout.com'
   };
 })();

@@ -20,24 +20,21 @@ try {
 
 const port = Number(process.env.PORT || 4173);
 const entangleBase = (process.env.ENTANGLE_API_BASE || 'https://entangle-api.blueplant-079c08a7.spaincentral.azurecontainerapps.io/api/v1').replace(/\/+$/, '');
-const triportKey = process.env.TRIPORT_API_KEY || '';
 const alchemyKey = process.env.ALCHEMY_API_KEY || '';
 const ankrRpcUrl = process.env.ANKR_RPC_URL || '';
 const solidRpcKey = process.env.SOLIDRPC_API_KEY || '';
-const configuredRpc = process.env.ELYSIUM_RPC_URL || (alchemyKey
-  ? `https://elysium-mainnet.g.alchemy.com/v2/${alchemyKey}`
-  : triportKey ? 'https://triport.io/rpc/elysium' : 'https://triport.io/public/elysium');
-const primaryRpcName = process.env.ELYSIUM_RPC_URL
+const configuredRpc = process.env.ROBINHOOD_RPC_URL || (alchemyKey
+  ? `https://robinhood-mainnet.g.alchemy.com/v2/${alchemyKey}`
+  : 'https://rpc.mainnet.chain.robinhood.com');
+const primaryRpcName = process.env.ROBINHOOD_RPC_URL
   ? 'Custom RPC'
-  : alchemyKey ? 'Alchemy RPC'
-    : triportKey ? 'Triport keyed RPC' : 'Triport public RPC';
-const fallbackRpc = process.env.ELYSIUM_RPC_FALLBACK_URL || 'https://rpc.elysium.kinetiq.xyz';
+  : alchemyKey ? 'Alchemy RPC' : 'Robinhood public RPC';
+const fallbackRpc = process.env.ROBINHOOD_RPC_FALLBACK_URL || 'https://rpc.mainnet.chain.robinhood.com';
 const rpcProviders = [
-  { name: primaryRpcName, url: configuredRpc, headers: triportKey && configuredRpc.includes('triport.io') ? { 'x-token': triportKey } : {} },
-  ...(solidRpcKey ? [{ name: 'SolidRPC', url: `https://rpc.solidrpc.io/${solidRpcKey}/evm/99901`, headers: {} }] : []),
-  ...(ankrRpcUrl ? [{ name: 'Ankr RPC', url: ankrRpcUrl, headers: {} }] : []),
-  { name: 'Kinetiq public RPC fallback', url: fallbackRpc, headers: {} }
-].filter(provider => provider.url);
+  { name: primaryRpcName, url: configuredRpc, headers: {} },
+  ...(ankrRpcUrl ? [{ name: 'Custom fallback RPC', url: ankrRpcUrl, headers: {} }] : []),
+  { name: 'Robinhood public RPC fallback', url: fallbackRpc, headers: {} }
+].filter((provider, index, all) => provider.url && all.findIndex(item => item.url === provider.url) === index);
 
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -126,7 +123,15 @@ async function proxyGithubCurated(res) {
     sendJson(res, 200, curatedGithubCache.body, { 'X-Ares-Data-Source': 'GitHub REST curated quantum index', 'X-Ares-Cache': 'HIT' });
     return;
   }
-  const repoResults = await Promise.allSettled(curatedQuantumRepos.map(full => githubApi(`/repos/${full}`)));
+  // Fetch repository metadata and the small contributor sample concurrently.
+  // Previously contributors were requested only after all repository lookups,
+  // creating two sequential upstream waves and making cold starts exceed the
+  // browser's request timeout. Keep the curated catalogue as a safe fallback.
+  const contributorTargets = ['Qiskit/qiskit', 'PennyLaneAI/pennylane', 'quantumlib/Cirq'];
+  const [repoResults, contributorResults] = await Promise.all([
+    Promise.allSettled(curatedQuantumRepos.map(full => githubApi(`/repos/${full}`))),
+    Promise.allSettled(contributorTargets.map(full => githubApi(`/repos/${full}/contributors?per_page=5`)))
+  ]);
 
   // Preserve the entire curated catalogue even when GitHub rate-limits individual
   // lookups. Successful API responses enrich their matching entry; failed lookups
@@ -179,10 +184,7 @@ async function proxyGithubCurated(res) {
     };
   });
   const owners = [...new Set(repositories.map(repo => repo.owner?.login || String(repo.full_name || '').split('/')[0]).filter(Boolean))];
-  // Contributors are fetched from a small set of high-signal public projects. This
-  // endpoint reports a sample, not a total count of all quantum developers.
-  const contributorTargets = ['Qiskit/qiskit', 'PennyLaneAI/pennylane', 'quantumlib/Cirq'];
-  const contributorResults = await Promise.allSettled(contributorTargets.map(full => githubApi(`/repos/${full}/contributors?per_page=5`)));
+  // Contributor records are a sample, not a total count of all quantum developers.
   const developersByLogin = new Map();
   contributorResults.forEach(result => {
     if (result.status === 'fulfilled' && Array.isArray(result.value)) {
@@ -298,7 +300,7 @@ async function proxyOpenAlex(res) {
   sendJson(res, 200, body, { 'X-Ares-Data-Source': 'OpenAlex Works API', 'X-Ares-Cache': 'MISS' });
 }
 
-async function proxyElysium(req, res) {
+async function proxyRobinhood(req, res) {
   if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }); res.end('Method not allowed'); return; }
   let raw = '';
   for await (const chunk of req) {
@@ -326,11 +328,11 @@ async function proxyElysium(req, res) {
       if (!chainProbe.ok) throw new Error(`${provider.name} chain check returned HTTP ${chainProbe.status}`);
       let chainBody;
       try { chainBody = JSON.parse(chainText); } catch { throw new Error(`${provider.name} chain check returned invalid JSON`); }
-      if (chainBody?.error || String(chainBody?.result || '').toLowerCase() !== '0x1863d') {
-        throw new Error(`${provider.name} is not Elysium Mainnet (99901)`);
+      if (chainBody?.error || String(chainBody?.result || '').toLowerCase() !== '0x1237') {
+        throw new Error(`${provider.name} is not Robinhood Chain Mainnet (4663)`);
       }
       if (payload.method === 'eth_chainId') {
-        sendJson(res, 200, { jsonrpc: '2.0', id: payload.id, result: '0x1863d' }, { 'X-Ares-Rpc-Provider': provider.name });
+        sendJson(res, 200, { jsonrpc: '2.0', id: payload.id, result: '0x1237' }, { 'X-Ares-Rpc-Provider': provider.name });
         return;
       }
       if (payload.method === 'ares_getVerifiedLatestBlock') {
@@ -341,21 +343,13 @@ async function proxyElysium(req, res) {
         try { latestBody = JSON.parse(latestText); } catch { throw new Error(`${provider.name} latest-block response was invalid JSON`); }
         if (latestBody?.error || !latestBody?.result?.number) throw new Error(`${provider.name} did not return a valid latest block`);
         const latestBlock = latestBody.result;
-        const latestNumber = Number.parseInt(latestBlock.number, 16);
-        let previousBlock = null;
-        if (Number.isFinite(latestNumber) && latestNumber > 0) {
-          const previousTag = `0x${(latestNumber - 1).toString(16)}`;
-          const previousResponse = await request({ jsonrpc: '2.0', id: 'ares-previous', method: 'eth_getBlockByNumber', params: [previousTag, false] });
-          if (previousResponse.ok) {
-            try {
-              const previousBody = JSON.parse(await previousResponse.text());
-              if (!previousBody?.error) previousBlock = previousBody?.result || null;
-            } catch { /* previous-block timing is optional */ }
-          }
-        }
+        // The previous block is optional telemetry. Do not make the initial
+        // live-head response wait for a second block request; some public RPC
+        // endpoints are slow under cold start and the browser only needs the
+        // verified latest block to populate the dashboard.
         sendJson(res, 200, {
           jsonrpc: '2.0', id: payload.id,
-          result: { chainId: 99901, block: latestBlock, previousBlock, provider: provider.name }
+          result: { chainId: 4663, block: latestBlock, previousBlock: null, provider: provider.name }
         }, { 'X-Ares-Rpc-Provider': provider.name });
         return;
       }
@@ -371,7 +365,7 @@ async function proxyElysium(req, res) {
       lastError = error;
     }
   }
-  sendJson(res, 502, { error: lastError?.message || 'All Elysium RPC providers failed' });
+  sendJson(res, 502, { error: lastError?.message || 'All Robinhood Chain RPC providers failed' });
 }
 
 export async function handleRequest(req, res) {
@@ -386,8 +380,8 @@ export async function handleRequest(req, res) {
     }
     if (pathname.startsWith('/proxy/github/')) { url.pathname = pathname; await proxyGithub(req, res, url); return; }
     if (pathname === '/proxy/research/papers') { if (req.method !== 'GET') { res.writeHead(405, { Allow: 'GET' }); res.end('Method not allowed'); return; } await proxyOpenAlex(res); return; }
-    if (pathname === '/proxy/elysium') { await proxyElysium(req, res); return; }
-    if (pathname === '/healthz') { sendJson(res, 200, { ok: true, app: 'Ares Quantum', chainId: 99901, rpc: 'read-only' }); return; }
+    if (pathname === '/proxy/robinhood') { await proxyRobinhood(req, res); return; }
+    if (pathname === '/healthz') { sendJson(res, 200, { ok: true, app: 'Ares Quantum', chainId: 4663, rpc: 'read-only' }); return; }
 
     // Vercel serves static assets from its CDN. Keep the original local
     // preview behavior so `npm start` still serves index.html and assets.
@@ -414,7 +408,7 @@ if (!process.env.VERCEL) {
   createServer(handleRequest).listen(port, '0.0.0.0', () => {
     console.log(`Ares Quantum preview running at http://0.0.0.0:${port}`);
     console.log(`Entangle Core API: ${entangleBase}`);
-    console.log(`Elysium Mainnet RPC: ${rpcProviders[0]?.url} (chain 99901, read-only)`);
+    console.log(`Robinhood Chain Mainnet RPC: ${rpcProviders[0]?.url} (chain 4663, read-only)`);
     console.log('GitHub Search API fallback: enabled (add GITHUB_TOKEN to .env to increase API quota).');
     console.log('Press Ctrl+C to stop.');
   });

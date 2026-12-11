@@ -5,7 +5,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const number = value => Number.isFinite(Number(value)) ? new Intl.NumberFormat('en-US').format(Number(value)) : '—';
   const state = {
-    api: 'pending', rpc: 'pending', apiBase: cfg.entangleApiBase, rpcUrl: cfg.elysiumRpc,
+    api: 'pending', rpc: 'pending', apiBase: cfg.entangleApiBase, rpcUrl: cfg.robinhoodRpc,
     lastBlock: null, lastBlockDetail: null, blockHistory: [], latency: null, rpcPromise: null, rpcRetryTimer: null, rpcRetryAttempt: 0, githubTokenHint: false, source: 'checking',
     repoRows: [], orgRows: [], devRows: [], paperRows: [], paperSource: 'offline', dataSource: 'offline', quantumCanvasFrames: [], selectedDiscipline: 'algorithms'
   };
@@ -34,19 +34,19 @@
     [badge, pageBadge].filter(Boolean).forEach(el => {
       el.classList.toggle('online', status === 'online');
       el.classList.toggle('offline', status === 'offline');
-      const label = status === 'online' ? 'ELYSIUM LIVE' : status === 'offline' ? 'RPC OFFLINE' : 'VERIFYING RPC';
+      const label = status === 'online' ? 'ROBINHOOD CHAIN LIVE' : status === 'offline' ? 'RPC OFFLINE' : 'VERIFYING RPC';
       el.innerHTML = `<i></i> ${label}`;
     });
     const dot = $('#side-chain-dot');
     if (dot) dot.style.background = status === 'online' ? '#76e7ba' : status === 'offline' ? '#ff788f' : '#e3ba63';
     const side = $('#side-chain-status');
-    if (side) side.textContent = status === 'online' ? 'Elysium verified' : status === 'offline' ? 'RPC not responding' : 'Checking Elysium';
+    if (side) side.textContent = status === 'online' ? 'Robinhood Chain verified' : status === 'offline' ? 'RPC not responding' : 'Checking Robinhood Chain';
     const introDot = $('#intro-network-dot');
     if (introDot) introDot.className = `intro-network-dot ${status}`;
     const introLabel = $('#intro-network-label');
-    if (introLabel) introLabel.textContent = status === 'online' ? 'ELYSIUM LIVE' : status === 'offline' ? 'ELYSIUM OFFLINE' : 'VERIFYING ELYSIUM';
+    if (introLabel) introLabel.textContent = status === 'online' ? 'ROBINHOOD CHAIN LIVE' : status === 'offline' ? 'ROBINHOOD CHAIN OFFLINE' : 'VERIFYING ROBINHOOD CHAIN';
     const rpcStatus = $('#rpc-status');
-    if (rpcStatus) rpcStatus.textContent = status === 'online' ? 'Connected · chain 99901' : status === 'offline' ? 'Unavailable' : 'Checking…';
+    if (rpcStatus) rpcStatus.textContent = status === 'online' ? 'Connected · chain 4663' : status === 'offline' ? 'Unavailable' : 'Checking…';
     const metric = $('#metric-chain-state');
     if (metric) metric.textContent = status === 'online' ? 'Mainnet verified' : status === 'offline' ? 'Provider unreachable' : 'Checking network';
     const foot = $('#chain-foot');
@@ -833,7 +833,7 @@
     const source = $('#paper-source');
     if (source) source.textContent = 'OPENALEX · SYNCING';
     try {
-      const response = await fetchJson('/proxy/research/papers', {}, 24000);
+      const response = await fetchJson('/proxy/research/papers', {}, 30000);
       renderPublicationAnalytics(response);
     } catch (error) {
       console.warn('[ARES] OpenAlex research source unavailable:', error.message);
@@ -879,7 +879,11 @@
   async function loadGithubFallback() {
     const base = cfg.githubApiBase.replace(/\/+$/, '');
     try {
-      const curated = await fetchJson(`${base}/curated`);
+      // The server builds this index from several upstream GitHub requests. Give
+      // the first cold-start request enough time to finish instead of aborting
+      // at the generic 12-second API timeout (a later manual refresh then
+      // appeared to work only because the server cache had warmed).
+      const curated = await fetchJson(`${base}/curated`, {}, 35000);
       const payload = unwrap(curated) || {};
       const sourceRows = findArray(payload, ['repositories', 'items', 'results']);
       const repoRows = mergeRepositoryRows(sourceRows);
@@ -1021,7 +1025,7 @@
     const wrap = $('#universe-research-feed');
     if (!wrap) return;
     if (!rows?.length) {
-      wrap.innerHTML = '<div class="data-empty">Research feed is waiting for GitHub / Entangle data. The Elysium block monitor remains available independently.</div>';
+      wrap.innerHTML = '<div class="data-empty">Research feed is waiting for GitHub / Entangle data. The Robinhood Chain block monitor remains available independently.</div>';
       return;
     }
     const latest = [...rows].sort((a, b) => new Date(b.updated_at || b.pushed_at || 0) - new Date(a.updated_at || a.pushed_at || 0)).slice(0, 5);
@@ -1073,7 +1077,7 @@
     });
     if (state.lastBlockDetail) {
       const txCount = Array.isArray(state.lastBlockDetail.transactions) ? state.lastBlockDetail.transactions.length : 0;
-      items.push(`<span><i class="ticker-dot chain"></i> ELYSIUM MAINNET · BLOCK #${number(state.lastBlock)} · ${number(txCount)} TX IN HEAD</span>`);
+      items.push(`<span><i class="ticker-dot chain"></i> ROBINHOOD CHAIN MAINNET · BLOCK #${number(state.lastBlock)} · ${number(txCount)} TX IN HEAD</span>`);
     }
     if (!items.length) items.push('<span><i class="ticker-dot offline"></i> WAITING FOR LIVE RESEARCH AND MAINNET SIGNALS</span>');
     const line = items.join('<b class="ticker-separator">✦</b>');
@@ -1104,12 +1108,12 @@
   function setText(id, value) { const el = $(`#${id}`); if (el) el.textContent = value; }
 
   async function rpc(method, params = []) {
-    const endpoint = cfg.elysiumRpcProxy && state.rpcUrl === cfg.elysiumRpc ? cfg.elysiumRpcProxy : state.rpcUrl;
+    const endpoint = cfg.robinhoodRpcProxy && state.rpcUrl === cfg.robinhoodRpc ? cfg.robinhoodRpcProxy : state.rpcUrl;
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method, params }),
-      signal: AbortSignal.timeout(15000)
+      signal: AbortSignal.timeout(30000)
     });
     const text = await response.text();
     let result;
@@ -1120,14 +1124,14 @@
     return result;
   }
 
-  async function performElysiumCheck() {
-    setChainStatus('pending', 'Checking Elysium Mainnet · 99901');
+  async function performRobinhoodCheck() {
+    setChainStatus('pending', 'Checking Robinhood Chain Mainnet · 4663');
     const started = performance.now();
     try {
       // Fetch chain identity + latest block through one verified RPC transaction.
       // The proxy validates each provider once, then returns a consistent payload.
       let snapshot = {};
-      if (state.rpcUrl === cfg.elysiumRpc && cfg.elysiumRpcProxy) {
+      if (state.rpcUrl === cfg.robinhoodRpc && cfg.robinhoodRpcProxy) {
         const snapshotResult = await rpc('ares_getVerifiedLatestBlock');
         snapshot = snapshotResult?.result || {};
       } else {
@@ -1144,7 +1148,7 @@
       }
       const rpcLatency = Math.round(performance.now() - started);
       const chainId = Number(snapshot.chainId);
-      if (chainId !== cfg.elysiumChainId) throw new Error(`Wrong network returned chain ID ${chainId}; expected 99901`);
+      if (chainId !== cfg.robinhoodChainId) throw new Error(`Wrong network returned chain ID ${chainId}; expected 4663`);
       const block = snapshot.block;
       if (!block || !block.number) throw new Error('RPC did not return the latest block object');
       const blockNumber = parseHex(block.number);
@@ -1198,7 +1202,7 @@
       updateLiveTicker();
       return true;
     } catch (err) {
-      console.warn('[ARES] Elysium RPC check failed:', err.message);
+      console.warn('[ARES] Robinhood Chain RPC check failed:', err.message);
       state.lastBlock = null; state.lastBlockDetail = null;
       setChainStatus('offline', `${err.message}. Check the RPC endpoint or provider settings.`);
       ['metric-block','metric-txs','metric-gas','metric-rpc','chain-block-small','chain-block-large','rpc-latency','chain-block-time','chain-block-time-utc','chain-gas-detail','chain-provider-short','universe-block-stat'].forEach(id => setText(id, '—'));
@@ -1218,13 +1222,13 @@
   // Single-flight RPC polling prevents startup, interval, visibility and manual
   // refresh events from creating overlapping requests. Failed cold starts retry
   // independently of the other dashboard data sources.
-  function loadElysium() {
+  function loadRobinhood() {
     if (state.rpcPromise) return state.rpcPromise;
     if (state.rpcRetryTimer) {
       clearTimeout(state.rpcRetryTimer);
       state.rpcRetryTimer = null;
     }
-    state.rpcPromise = performElysiumCheck()
+    state.rpcPromise = performRobinhoodCheck()
       .then(online => {
         if (online) {
           state.rpcRetryAttempt = 0;
@@ -1233,18 +1237,18 @@
           state.rpcRetryAttempt += 1;
           state.rpcRetryTimer = setTimeout(() => {
             state.rpcRetryTimer = null;
-            if (!document.hidden) loadElysium();
+            if (!document.hidden) loadRobinhood();
           }, delay);
         }
         return online;
       })
       .catch(error => {
-        console.warn('[ENCYCLO] Unexpected Elysium polling error:', error);
+        console.warn('[ENCYCLO] Unexpected Robinhood Chain polling error:', error);
         const delay = Math.min(30000, 2000 * (2 ** Math.min(state.rpcRetryAttempt, 4)));
         state.rpcRetryAttempt += 1;
         state.rpcRetryTimer = setTimeout(() => {
           state.rpcRetryTimer = null;
-          if (!document.hidden) loadElysium();
+          if (!document.hidden) loadRobinhood();
         }, delay);
         return false;
       })
@@ -1252,17 +1256,17 @@
     return state.rpcPromise;
   }
 
-  async function addElysium() {
+  async function addRobinhood() {
     if (!window.ethereum?.request) { toast('No EVM wallet detected. Install MetaMask or Rabby first.'); return; }
     try {
       await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [{
-        chainId: cfg.elysiumChainHex,
-        chainName: 'Elysium Mainnet',
-        nativeCurrency: cfg.elysiumNativeCurrency,
-        rpcUrls: [cfg.elysiumPublicRpc],
-        blockExplorerUrls: [cfg.elysiumExplorer]
+        chainId: cfg.robinhoodChainHex,
+        chainName: 'Robinhood Chain Mainnet',
+        nativeCurrency: cfg.robinhoodNativeCurrency,
+        rpcUrls: [cfg.robinhoodPublicRpc],
+        blockExplorerUrls: [cfg.robinhoodExplorer]
       }] });
-      toast('Elysium Mainnet (99901) added to your wallet.');
+      toast('Robinhood Chain Mainnet (4663) added to your wallet.');
     } catch (err) {
       toast(err.code === 4001 ? 'Wallet request was rejected.' : `Wallet error: ${err.message || 'Unable to add network'}`);
     }
@@ -1277,7 +1281,7 @@
     $('#crumb-current').textContent = label;
     history.replaceState(null, '', `#${view}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (view === 'elysium') loadElysium();
+    if (view === 'robinhood') loadRobinhood();
     if (view === 'research' && !$('#research-grid .research-card')) loadEntangle();
   }
 
@@ -2327,23 +2331,23 @@
       state.rpcUrl = rpcUrl;
       try {
         localStorage.setItem('ares-api-base', api);
-        localStorage.setItem('ares-elysium-rpc', rpcUrl);
+        localStorage.setItem('ares-robinhood-rpc', rpcUrl);
       } catch { /* reconnect still works when persistent storage is disabled */ }
       dialog.close();
       toast('Connection settings saved. Reconnecting…');
-      await Promise.all([loadEntangle(), loadElysium(), loadResearchPapers()]);
+      await Promise.all([loadEntangle(), loadRobinhood(), loadResearchPapers()]);
     });
     $('#reset-settings').addEventListener('click', () => {
       state.apiBase = cfg.entangleApiBase;
-      state.rpcUrl = cfg.elysiumRpc;
+      state.rpcUrl = cfg.robinhoodRpc;
       $('#api-url-input').value = state.apiBase;
       $('#rpc-url-input').value = state.rpcUrl;
       try {
         localStorage.removeItem('ares-api-base');
-        localStorage.removeItem('ares-elysium-rpc');
+        localStorage.removeItem('ares-robinhood-rpc');
       } catch { /* ignore unavailable storage */ }
       toast('Default connection settings restored.');
-      Promise.all([loadEntangle(), loadElysium(), loadResearchPapers()]);
+      Promise.all([loadEntangle(), loadRobinhood(), loadResearchPapers()]);
     });
   }
 
@@ -2351,14 +2355,13 @@
     $$('.nav-item').forEach(button => button.addEventListener('click', () => switchView(button.dataset.view)));
     $$('[data-go]').forEach(button => button.addEventListener('click', () => switchView(button.dataset.go)));
     $('#refresh-all').addEventListener('click', async () => {
-      toast('Refreshing Quantum and Elysium sources…');
-      await Promise.all([loadEntangle(), loadElysium(), loadResearchPapers()]);
+      toast('Refreshing Quantum and Robinhood Chain sources…');
+      await Promise.all([loadEntangle(), loadRobinhood(), loadResearchPapers()]);
     });
     $('#research-refresh').addEventListener('click', async () => { await loadEntangle(); toast('Quantum research sources refreshed.'); });
-    $('#refresh-chain').addEventListener('click', loadElysium);
-    $('#add-elysium').addEventListener('click', addElysium);
-    $('#add-chain-inline').addEventListener('click', addElysium);
-    $('#add-chain-page').addEventListener('click', addElysium);
+    $('#refresh-chain').addEventListener('click', loadRobinhood);
+    $('#add-chain-inline').addEventListener('click', addRobinhood);
+    $('#add-chain-page').addEventListener('click', addRobinhood);
     $('#theme-toggle').addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'silver-night' ? 'silver' : 'silver-night';
       document.documentElement.dataset.theme = next;
@@ -2368,10 +2371,10 @@
     window.addEventListener('keydown', event => {
       if (event.target.matches('input,textarea')) return;
       if (/^[1-7]$/.test(event.key)) {
-        const keys = ['overview', 'research', 'universe', 'organizations', 'developers', 'elysium', 'registry'];
+        const keys = ['overview', 'research', 'universe', 'organizations', 'developers', 'robinhood', 'registry'];
         switchView(keys[Number(event.key) - 1]);
       }
-      if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey) Promise.all([loadEntangle(), loadElysium(), loadResearchPapers()]);
+      if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey) Promise.all([loadEntangle(), loadRobinhood(), loadResearchPapers()]);
     });
     setupSearch();
     setupSettings();
@@ -2380,7 +2383,7 @@
   async function init() {
     try {
       state.apiBase = localStorage.getItem('ares-api-base') || state.apiBase;
-      state.rpcUrl = localStorage.getItem('ares-elysium-rpc') || state.rpcUrl;
+      state.rpcUrl = localStorage.getItem('ares-robinhood-rpc') || state.rpcUrl;
     } catch { /* private mode can disable storage */ }
     $('#api-url-input').value = state.apiBase;
     $('#rpc-url-input').value = state.rpcUrl;
@@ -2401,17 +2404,17 @@
     clock();
     setInterval(clock, 60000);
     // Start chain polling immediately. Research/GitHub APIs can be slow or
-    // temporarily unavailable and must never delay the first Elysium read.
-    loadElysium();
+    // temporarily unavailable and must never delay the first Robinhood Chain read.
+    loadRobinhood();
     setInterval(() => {
-      if (!document.hidden) loadElysium();
+      if (!document.hidden) loadRobinhood();
     }, 15000);
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !state.lastBlock) loadElysium();
+      if (!document.hidden && !state.lastBlock) loadRobinhood();
     });
-    window.addEventListener('online', () => loadElysium());
+    window.addEventListener('online', () => loadRobinhood());
     window.addEventListener('pageshow', event => {
-      if (event.persisted) loadElysium();
+      if (event.persisted) loadRobinhood();
     });
 
     await Promise.allSettled([loadEntangle(), loadResearchPapers()]);
@@ -2427,7 +2430,7 @@
       const foot = document.querySelector('#chain-foot');
       if (foot) foot.textContent = `Initialization error: ${error?.message || 'unknown error'}`;
       // Keep the chain connection recoverable even if a non-chain UI initializer fails.
-      setTimeout(() => { if (!document.hidden) loadElysium(); }, 1500);
+      setTimeout(() => { if (!document.hidden) loadRobinhood(); }, 1500);
     });
   };
   if (document.readyState === 'loading') {

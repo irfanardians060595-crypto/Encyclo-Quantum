@@ -4261,16 +4261,16 @@ body.intro-pending #quantum-background{
 .chain-panel .elysium-mark{width:37px;height:37px;flex:0 0 37px;padding:0;border:0;background:transparent;border-radius:0;color:transparent;overflow:visible}
 .chain-panel .elysium-mark img{display:block;width:37px;height:37px;object-fit:contain}
 
-/* IMPLEMENTATION 32 — SATS008 orange identity background + transparent emblem */
+/* IMPLEMENTATION 32 — SATS ENCYCLO QUANTUM orange identity background + transparent emblem */
 :root{
-  --sats008-orange:#F84A00;
-  --bg:var(--sats008-orange)!important;
+  --sats-encyclo-quantum-orange:#F84A00;
+  --bg:var(--sats-encyclo-quantum-orange)!important;
 }
 html,body{
-  background:var(--sats008-orange)!important;
+  background:var(--sats-encyclo-quantum-orange)!important;
 }
 body{
-  background-color:var(--sats008-orange)!important;
+  background-color:var(--sats-encyclo-quantum-orange)!important;
 }
 .intro-screen{
   background:
@@ -4282,4 +4282,503 @@ body{
 }
 .aurora,.dots,.vignette{
   opacity:.12!important;
+}
+
+
+/* IMPLEMENTATION 35 — clean brand lockup, non-overlapping global header, static hero title */
+.topbar.ares-topbar.eq-global-header{
+  grid-template-columns:minmax(230px,auto) minmax(0,1fr) auto!important;
+  column-gap:clamp(14px,1.8vw,28px)!important;
+}
+.topbar.ares-topbar.eq-global-header .topbar-brand{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.topbar.ares-topbar.eq-global-header .topbar-brand-link{
+  min-width:0!important;
+  max-width:100%!important;
+  gap:9px!important;
+}
+.topbar.ares-topbar.eq-global-header .topbar-brand-copy{
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+.topbar.ares-topbar.eq-global-header .topbar-brand-copy strong{
+  font-size:clamp(9px,.82vw,12px)!important;
+  letter-spacing:.075em!important;
+}
+.topbar.ares-topbar.eq-global-header>.primary-nav{
+  min-width:0!important;
+  justify-content:space-evenly!important;
+  gap:clamp(7px,.9vw,14px)!important;
+}
+.topbar.ares-topbar.eq-global-header>.primary-nav>.nav-item{
+  font-size:clamp(9px,.72vw,10px)!important;
+}
+.topbar.ares-topbar.eq-global-header .top-actions{
+  min-width:max-content!important;
+  gap:7px!important;
+}
+.ares-page-title.sats-encyclo-main-title{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  animation:none!important;
+  transform:none!important;
+  font-size:clamp(34px,5.2vw,76px)!important;
+  line-height:1.04!important;
+  letter-spacing:-.045em!important;
+  overflow-wrap:normal!important;
+}
+@media(max-width:1120px){
+  .topbar.ares-topbar.eq-global-header{
+    grid-template-columns:minmax(190px,auto) minmax(0,1fr) auto!important;
+    column-gap:12px!important;
+    padding-inline:20px!important;
+  }
+  .topbar.ares-topbar.eq-global-header .topbar-brand-copy strong{
+    font-size:9px!important;letter-spacing:.045em!important;
+  }
+  .topbar.ares-topbar.eq-global-header>.primary-nav{gap:7px!important}
+  .topbar.ares-topbar.eq-global-header>.primary-nav>.nav-item{font-size:8px!important}
+}
+@media(max-width:860px){
+  .topbar.ares-topbar.eq-global-header{
+    height:auto!important;min-height:76px!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand actions" "nav nav"!important;
+    row-gap:7px!important;padding:8px 16px!important;
+  }
+  .topbar.ares-topbar.eq-global-header>.primary-nav{
+    grid-column:1/-1!important;justify-content:flex-start!important;
+    overflow-x:auto!important;padding-bottom:3px!important;
+  }
+}
+
+
+/* IMPLEMENTATION 37 — orange global header trial */
+.topbar.ares-topbar.eq-global-header{
+  background:linear-gradient(112deg,#FF5A0A 0%,#F84A00 52%,#E94300 100%)!important;
+  background-color:#F84A00!important;
+  border:1px solid rgba(255,190,135,.34)!important;
+  box-shadow:0 10px 34px rgba(248,74,0,.18),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  color:#fff!important;
+}
+.topbar.ares-topbar.eq-global-header .topbar-brand,
+.topbar.ares-topbar.eq-global-header .topbar-brand-link,
+.topbar.ares-topbar.eq-global-header .topbar-brand-copy,
+.topbar.ares-topbar.eq-global-header .topbar-brand-copy strong,
+.topbar.ares-topbar.eq-global-header .topbar-brand-copy small,
+.topbar.ares-topbar.eq-global-header>.primary-nav>.nav-item{
+  color:#fff!important;
+}
+.topbar.ares-topbar.eq-global-header>.primary-nav>.nav-item.active,
+.topbar.ares-topbar.eq-global-header>.primary-nav>.nav-item:hover{
+  background:rgba(255,255,255,.14)!important;
+  color:#fff!important;
+}
+.topbar.ares-topbar.eq-global-header .top-actions .header-settings{
+  color:#fff!important;
+  border-color:rgba(255,255,255,.34)!important;
+}
+.topbar.ares-topbar.eq-global-header .buy-encyclo{
+  background:#171717!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.32)!important;
+  box-shadow:0 5px 16px rgba(80,22,0,.22)!important;
+}
+@media(max-width:860px){
+  .topbar.ares-topbar.eq-global-header{
+    background:linear-gradient(112deg,#FF5A0A 0%,#F84A00 52%,#E94300 100%)!important;
+  }
+}
+
+
+/* IMPLEMENTATION 38 — SATS ENCYCLO QUANTUM orange + white dashboard cards */
+:root{
+  --sats-orange:#F84A00;
+  --sats-orange-deep:#C93600;
+  --sats-orange-soft:#FF6A22;
+  --sats-white:#FFF9F5;
+}
+/* Live telemetry tiles */
+#view-overview .chain-metric-grid>.metric-card{
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(255,255,255,.17),transparent 42%),
+    linear-gradient(145deg,#FF6A22 0%,#F84A00 54%,#D93B00 100%)!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  box-shadow:0 12px 30px rgba(104,35,7,.2),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  color:#FFF9F5!important;
+}
+#view-overview .chain-metric-grid>.metric-card .label,
+#view-overview .chain-metric-grid>.metric-card .metric-value,
+#view-overview .chain-metric-grid>.metric-card .metric-note,
+#view-overview .chain-metric-grid>.metric-card .metric-state{
+  color:#FFF9F5!important;
+}
+#view-overview .chain-metric-grid>.metric-card .metric-note,
+#view-overview .chain-metric-grid>.metric-card .metric-state{
+  opacity:.86!important;
+}
+#view-overview .chain-metric-grid>.metric-card .metric-icon{
+  color:#FFFFFF!important;
+  border-color:rgba(255,255,255,.48)!important;
+  background:rgba(255,255,255,.12)!important;
+}
+#view-overview .chain-metric-grid>.metric-card .metric-spark i{
+  background:linear-gradient(0deg,rgba(255,255,255,.12),rgba(255,255,255,.86))!important;
+  box-shadow:0 0 8px rgba(255,255,255,.2)!important;
+}
+#view-overview .chain-metric-grid>.metric-card:hover{
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:0 16px 36px rgba(104,35,7,.26),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+/* Main network pulse panel */
+#view-overview .chain-pulse-panel{
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(255,255,255,.14),transparent 48%),
+    linear-gradient(135deg,#D94105 0%,#B93200 100%)!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  box-shadow:0 16px 36px rgba(93,28,5,.22),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  color:#FFF9F5!important;
+}
+#view-overview .chain-pulse-panel .label,
+#view-overview .chain-pulse-panel h3,
+#view-overview .chain-pulse-panel p,
+#view-overview .chain-pulse-panel .chain-live-badge{
+  color:#FFF9F5!important;
+}
+#view-overview .chain-pulse-panel p{opacity:.82!important}
+#view-overview .chain-pulse-panel .chain-live-badge{
+  border-color:rgba(255,255,255,.4)!important;
+  background:rgba(255,255,255,.1)!important;
+}
+/* Four inset data cells */
+#view-overview .chain-pulse-grid>div{
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.3)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+  color:#FFFFFF!important;
+}
+#view-overview .chain-pulse-grid>div small,
+#view-overview .chain-pulse-grid>div b{
+  color:#FFFFFF!important;
+}
+#view-overview .chain-pulse-grid>div small{opacity:.76!important}
+#view-overview .block-observation-strip{
+  color:#FFF9F5!important;
+  border-color:rgba(255,255,255,.24)!important;
+}
+/* Keep connection failure warning clearly distinguishable from the orange theme. */
+#view-overview #chain-live-badge.is-error,
+#view-overview .chain-live-badge.error,
+#view-overview .metric-state.is-error{
+  color:#FFE8E8!important;
+  border-color:rgba(255,220,220,.72)!important;
+}
+
+
+/* IMPLEMENTATION 39 — extend orange + white identity to the full page canvas */
+:root{
+  --sats-orange:#F84A00;
+  --sats-orange-deep:#D83C00;
+  --sats-orange-light:#FF7A35;
+  --sats-cream:#FFF7F0;
+}
+/* Replace remaining dark page canvas with a warm orange-to-white atmosphere. */
+html,body{
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.34),transparent 34%),
+    radial-gradient(ellipse at 82% 44%,rgba(255,190,145,.28),transparent 42%),
+    linear-gradient(135deg,#F84A00 0%,#FF6B24 43%,#FFF2E8 100%)!important;
+  background-attachment:fixed!important;
+}
+.app-shell,.main-area,
+#view-overview,#view-research,#view-universe,#view-organizations,
+#view-developers,#view-elysium,#view-registry{
+  background:transparent!important;
+}
+/* Large hero / particle field: orange base with soft white illumination. */
+#view-overview .hero-panel,
+#view-overview .hero-visual,
+#view-overview .page-intro{
+  background:
+    radial-gradient(ellipse at 50% 54%,rgba(255,255,255,.22),transparent 52%),
+    linear-gradient(125deg,rgba(255,255,255,.12),rgba(248,74,0,.08) 52%,rgba(255,255,255,.18))!important;
+}
+#view-overview .page-intro{
+  border-color:rgba(255,255,255,.52)!important;
+}
+#view-overview .page-intro h1,
+#view-overview .page-intro p,
+#view-overview .hero-copy,
+#view-overview .hero-copy p,
+#view-overview .hero-coordinate{
+  color:#FFFDFB!important;
+  text-shadow:0 1px 10px rgba(112,35,5,.2)!important;
+}
+/* Keep the existing white/orange telemetry cards intact; this only recolors the canvas around them. */
+#quantum-background,
+#overview-particle-field{
+  mix-blend-mode:screen!important;
+  opacity:.34!important;
+}
+#view-overview .hero-orb,
+#view-overview .orbital-ring{
+  filter:drop-shadow(0 0 14px rgba(255,255,255,.3))!important;
+}
+/* Other workspace sections use warm light surfaces instead of the old near-black full-width background. */
+#view-research,#view-universe,#view-organizations,#view-developers,
+#view-elysium,#view-registry{
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,247,240,.22))!important;
+}
+
+
+/* IMPLEMENTATION 40 — full orange-and-white visual system */
+:root{
+  --sats-orange:#F84A00;
+  --sats-orange-mid:#FF641F;
+  --sats-orange-deep:#D83B00;
+  --sats-white:#FFFFFF;
+  --sats-warm-white:#FFF8F3;
+}
+
+/* Global canvas: replace every remaining black/dark page background. */
+html,body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.98) 0%,rgba(255,248,242,.78) 25%,transparent 56%),
+    radial-gradient(ellipse at 88% 72%,rgba(255,112,53,.22),transparent 42%),
+    linear-gradient(135deg,#FFFFFF 0%,#FFF5ED 38%,#FFD6BE 70%,#F84A00 120%)!important;
+  background-attachment:fixed!important;
+  color:#7E2C0A!important;
+}
+.app-shell,.main-area,
+#view-overview,#view-research,#view-universe,#view-organizations,
+#view-developers,#view-elysium,#view-registry,
+#view-home,#view-platform{
+  background:transparent!important;
+  color:#7E2C0A!important;
+}
+
+/* All dashboard and content cards use the same orange family. */
+.panel,.metric-card,.research-card,.chart-card,
+.organization-card,.org-card,.repo-card,.data-card,
+.chain-card,.stat-card,.signal-card,.benchmark-card,
+.publication-card,.developer-card,.registry-card,
+.overview-card,.universe-card,.tool-card,.knowledge-card,
+#view-overview .panel,#view-overview .metric-card,
+#view-research .panel,#view-research .metric-card,
+#view-universe .panel,#view-universe .metric-card,
+#view-organizations .panel,#view-organizations .metric-card,
+#view-developers .panel,#view-developers .metric-card,
+#view-elysium .panel,#view-elysium .metric-card,
+#view-registry .panel,#view-registry .metric-card{
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(255,255,255,.18),transparent 46%),
+    linear-gradient(145deg,#FF762F 0%,#F84A00 54%,#D94100 100%)!important;
+  border:1px solid rgba(255,255,255,.48)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 10px 28px rgba(157,54,9,.13),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+
+/* Typography inside orange cards: consistently white. */
+.panel h1,.panel h2,.panel h3,.panel h4,
+.metric-card h1,.metric-card h2,.metric-card h3,
+.research-card h1,.research-card h2,.research-card h3,
+.chart-card h1,.chart-card h2,.chart-card h3,
+.panel .label,.panel p,.panel small,.panel span,.panel b,
+.metric-card .label,.metric-card p,.metric-card small,.metric-card span,.metric-card b,
+.research-card p,.research-card small,.research-card span,.research-card b,
+.chart-card p,.chart-card small,.chart-card span,.chart-card b{
+  color:#FFFFFF!important;
+}
+.panel a,.research-card a,.chart-card a{color:#FFF7F0!important}
+.panel table,.panel th,.panel td{color:#FFFFFF!important;border-color:rgba(255,255,255,.24)!important}
+.panel input,.panel select,.panel textarea{
+  color:#FFFFFF!important;background:rgba(255,255,255,.13)!important;
+  border-color:rgba(255,255,255,.4)!important;
+}
+.panel input::placeholder,.panel textarea::placeholder{color:rgba(255,255,255,.72)!important}
+
+/* Smaller inset boxes, chart plots and data cells should not remain blue/black. */
+.chain-pulse-grid>div,
+.research-grid>*,.overview-grid>*,.lower-grid>*,
+.organization-grid>*,.universe-stat-row>*,
+.repo-list>*,.publication-grid>*,
+.chart-wrap,.chart-container,.chart-plot,
+.table-wrap,.data-table-wrap,.signal-ticker-window,
+.block-observation-strip,.research-placeholder,
+.empty-state,.loading-state,.metric-detail,
+.panel .inner-card,.panel .subpanel,.panel .data-cell{
+  background:rgba(255,255,255,.14)!important;
+  border-color:rgba(255,255,255,.38)!important;
+  color:#FFFFFF!important;
+}
+
+/* Section headings on the light canvas use warm dark-orange for legibility. */
+.section-kicker,.page-heading,.page-heading h1,.page-heading h2,
+.page-intro h1,.page-intro p,
+.section-title,.section-description,
+#view-research .page-intro h1,#view-universe .page-intro h1,
+#view-organizations .page-intro h1,#view-developers .page-intro h1,
+#view-elysium .page-intro h1,#view-registry .page-intro h1{
+  color:#8D350F!important;
+}
+.section-kicker-line{background:rgba(216,59,0,.28)!important}
+.data-source-note{color:#8D4A2C!important}
+
+/* Keep the brand header orange and make any remaining dark top-level strips disappear. */
+.topbar.ares-topbar.eq-global-header{background:#F84A00!important}
+.signal-ticker,.app-footer,.section-bar,.page-toolbar{
+  background:rgba(248,74,0,.92)!important;
+  border-color:rgba(255,255,255,.36)!important;
+  color:#FFFFFF!important;
+}
+.signal-ticker *,.app-footer *,.section-bar *,.page-toolbar *{color:#FFFFFF!important}
+
+/* Preserve warning semantics while harmonizing the rest of the dashboard. */
+.status-error,.is-error,.rpc-error{color:#FFF1F1!important}
+
+
+/* IMPLEMENTATION 41 — remove all remaining charcoal/black surfaces */
+:root{
+  --sats-page-white:#FFFFFF;
+  --sats-page-cream:#FFF8F2;
+  --sats-orange:#F84A00;
+  --sats-orange-light:#FF7A35;
+}
+/* Make the whole viewport white with a soft orange wash; no dark side gutters. */
+html,body{
+  min-height:100%!important;
+  width:100%!important;
+  background:
+    radial-gradient(ellipse at 4% 8%,#FFFFFF 0%,rgba(255,255,255,.98) 22%,transparent 56%),
+    radial-gradient(ellipse at 92% 86%,rgba(248,74,0,.16),transparent 42%),
+    linear-gradient(135deg,#FFFFFF 0%,#FFF9F5 48%,#FFE2D1 78%,#FFF1E8 100%)!important;
+  background-color:#FFFFFF!important;
+  color:#8D350F!important;
+}
+/* Shells and view containers must not paint dark backgrounds or leave dark gutters. */
+body>.app-shell,body>.main-area,.app-shell,.main-area,
+main.main-area,.main-content,.content-area,.workspace,.workspace-content,
+.view-container,.view-content,[id^="view-"]{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+/* Remove decorative dark overlays/vignettes that were creating charcoal edges. */
+.aurora,.dots,.vignette,.portal-vignette,.portal-scanlines{
+  background:none!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  opacity:0!important;
+  display:none!important;
+}
+/* Main hero field becomes white/orange instead of dark charcoal. */
+.hero-panel,.hero-visual,#view-overview .hero-panel,#view-overview .hero-visual,
+.ares-energy-field,#overview-particle-field{
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.94) 0%,rgba(255,248,242,.82) 32%,rgba(255,132,77,.2) 66%,rgba(248,74,0,.12) 100%)!important;
+  background-color:#FFF8F2!important;
+  border-color:rgba(248,74,0,.22)!important;
+}
+/* Intro cinematic screen: replace its black/charcoal portal with orange and white. */
+#intro-screen.intro-screen,
+.intro-screen.intro-video-mode{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.98) 0%,rgba(255,248,242,.82) 24%,rgba(255,255,255,.12) 48%,transparent 70%),
+    linear-gradient(135deg,#F84A00 0%,#FF6B24 34%,#FFF7F1 68%,#FFFFFF 100%)!important;
+  background-color:#F84A00!important;
+  color:#8D350F!important;
+}
+#intro-screen::before,#intro-screen::after,
+.intro-screen::before,.intro-screen::after{
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(248,74,0,.08))!important;
+  opacity:.35!important;
+}
+#intro-portal-canvas{
+  opacity:.3!important;
+  mix-blend-mode:screen!important;
+}
+.intro-center-name,.intro-center-tagline,
+.intro-progress-meta,.intro-progress-foot,
+.intro-video-skip,.intro-video-enter{
+  color:#FFFFFF!important;
+  text-shadow:0 1px 8px rgba(122,42,8,.34)!important;
+}
+.intro-progress-track{background:rgba(255,255,255,.35)!important;border-color:rgba(255,255,255,.62)!important}
+.intro-progress-track i{background:#FFFFFF!important;box-shadow:0 0 14px rgba(255,255,255,.75)!important}
+.intro-emblem-halo{background:radial-gradient(circle,rgba(255,255,255,.55),rgba(248,74,0,.08) 62%,transparent 72%)!important}
+.intro-center-logo{filter:drop-shadow(0 8px 22px rgba(133,45,8,.2))!important}
+/* Outer page gutters and footer areas stay white/orange rather than inheriting charcoal. */
+body::before,body::after,.app-shell::before,.app-shell::after,.main-area::before,.main-area::after{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+/* Text directly on the light page canvas uses orange-brown for contrast. */
+.page-intro,.page-intro p,.section-heading,.section-description,
+.section-kicker,.page-heading,.page-heading h1,.page-heading h2{
+  color:#8D350F!important;
+}
+
+/* IMPLEMENTATION 44 — hard override of the actual overview hero elements */
+#view-overview .page-intro h1.ares-page-title.sats-encyclo-main-title,
+#view-overview .page-intro h1.ares-page-title.sats-encyclo-main-title::before,
+#view-overview .page-intro h1.ares-page-title.sats-encyclo-main-title::after{
+  color:#F04400 !important;
+  -webkit-text-fill-color:#F04400 !important;
+  background-image:none !important;
+  background:none !important;
+  opacity:1 !important;
+  text-shadow:0 2px 0 rgba(255,255,255,.85),0 5px 16px rgba(170,55,8,.18) !important;
+  filter:none !important;
+}
+/* Orange stage behind the connector network, not a transparent cream panel. */
+#view-overview .hero-panel .hero-visual{
+  background:linear-gradient(135deg,#FF873D 0%,#F84A00 48%,#E63F00 100%) !important;
+  background-color:#F84A00 !important;
+  border:1px solid rgba(255,255,255,.88) !important;
+  border-radius:18px !important;
+  box-shadow:0 14px 34px rgba(160,48,0,.2),inset 0 1px 0 rgba(255,255,255,.28) !important;
+  overflow:hidden !important;
+}
+#view-overview .hero-panel .hero-visual #overview-network-flow .eq-flow-links path{
+  stroke:rgba(255,255,255,.9) !important;
+  stroke-width:1.35 !important;
+  stroke-dasharray:5 10 !important;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.55)) !important;
+}
+#view-overview .hero-panel .hero-visual #overview-network-flow .eq-flow-nodes circle{
+  fill:#FFFFFF !important;
+  stroke:#E94300 !important;
+  stroke-width:1.6 !important;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.85)) !important;
+}
+/* JS-created project pills and the seven static orbit-label pills. */
+#view-overview .hero-panel .hero-visual .hero-project-node,
+#view-overview .hero-panel .hero-visual .orbit-label{
+  background:linear-gradient(135deg,#FF873D 0%,#F04400 100%) !important;
+  background-color:#F04400 !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  border:1px solid #FFFFFF !important;
+  border-radius:7px !important;
+  box-shadow:0 4px 14px rgba(116,34,0,.26),0 0 0 1px rgba(255,255,255,.22) !important;
+  text-shadow:0 1px 2px rgba(90,25,0,.45) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+#view-overview .hero-panel .hero-visual .hero-project-node *,
+#view-overview .hero-panel .hero-visual .orbit-label *{
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+#view-overview .hero-panel .hero-visual .hero-project-node i,
+#view-overview .hero-panel .hero-visual .orbit-label .orbit-dot{
+  background:#FFFFFF !important;
+  border-color:#FFFFFF !important;
+  box-shadow:0 0 8px rgba(255,255,255,.95) !important;
 }

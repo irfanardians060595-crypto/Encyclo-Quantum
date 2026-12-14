@@ -1,6 +1,6 @@
-/* Sats008 token launch configuration.
+/* Sats Encyclo Quantum token launch configuration.
    The project runs on Robinhood Chain. Add the official token CA after deployment.
-   BUY SATS008 automatically opens Uniswap with Robinhood Chain + this token pre-selected.
+   BUY SATS ENCYCLO QUANTUM automatically opens Uniswap with Robinhood Chain + this token pre-selected.
    Do not add a placeholder or guessed contract address.
 */
 window.ARES_TOKEN_CONFIG = Object.freeze({

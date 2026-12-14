@@ -77,11 +77,11 @@
     buyButton.classList.add('is-ready');
     buyButton.setAttribute('aria-disabled', 'false');
     buyButton.setAttribute('aria-label', validEvmAddress
-      ? 'Buy Sats008 on Uniswap Robinhood Chain'
-      : 'Open Uniswap Robinhood Chain swap; Sats008 token address is coming soon');
+      ? 'Buy Sats Encyclo Quantum on Uniswap Robinhood Chain'
+      : 'Open Uniswap Robinhood Chain swap; Sats Encyclo Quantum token address is coming soon');
     buyButton.title = validEvmAddress
-      ? `Open Sats008 on Uniswap (${tokenConfig.networkLabel || chain}). Review the token, available route, price impact and transaction details before confirming.`
-      : 'Open Uniswap on Robinhood Chain. The token address is not configured yet, so select Sats008 by its contract address after it is announced.';
+      ? `Open Sats Encyclo Quantum on Uniswap (${tokenConfig.networkLabel || chain}). Review the token, available route, price impact and transaction details before confirming.`
+      : 'Open Uniswap on Robinhood Chain. The token address is not configured yet, so select Sats Encyclo Quantum by its contract address after it is announced.';
   }
 
   // Shared motion helper: start a single canvas loop and pause it when the tab is hidden.

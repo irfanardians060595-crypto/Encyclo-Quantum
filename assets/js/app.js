@@ -2114,7 +2114,7 @@
     const intro = $('#intro-screen');
     if (!intro) return;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
-    const INTRO_DURATION = 10000;
+    const INTRO_DURATION = 5000;
     let progressFrame = 0;
     let progressTimer = 0;
     let progressStart = 0;
@@ -2147,7 +2147,7 @@
     $('#skip-intro')?.addEventListener('click', finish);
     $('#enter-platform')?.addEventListener('click', finish);
 
-    // Ten-second timed boot: the visible counter advances smoothly from 01 to 100.
+    // Five-second timed boot: the visible counter advances smoothly from 01 to 100.
     progressStart = performance.now();
     setProgress(1);
     const updateProgress = now => {

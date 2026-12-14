@@ -1,8 +1,8 @@
-# Sats008 Quantum — Quantum Intelligence Network
+# Sats Encyclo Quantum — Quantum Intelligence Network
 
-**Sats008 Quantum** is an interactive quantum-research explorer built by adapting the JARVIS Aurora dashboard. It combines the Entangle Core API, a curated live GitHub REST index of public quantum software projects, OpenAlex scholarly-work metadata, and read-only telemetry from Kinetiq's Elysium Mainnet.
+**Sats Encyclo Quantum** is an interactive quantum-research explorer built by adapting the JARVIS Aurora dashboard. It combines the Entangle Core API, a curated live GitHub REST index of public quantum software projects, OpenAlex scholarly-work metadata, and read-only telemetry from Kinetiq's Elysium Mainnet.
 
-> Sats008 Quantum is not a quantum computer and does not execute quantum circuits on Elysium. Quantum research information comes from Entangle Core / GitHub. Elysium is a separate EVM blockchain layer used for live mainnet telemetry and a planned research-verification registry. The registry smart contract has not been deployed.
+> Sats Encyclo Quantum is not a quantum computer and does not execute quantum circuits on Elysium. Quantum research information comes from Entangle Core / GitHub. Elysium is a separate EVM blockchain layer used for live mainnet telemetry and a planned research-verification registry. The registry smart contract has not been deployed.
 
 ## Run locally (Windows)
 
@@ -102,7 +102,7 @@ ELYSIUM_RPC_FALLBACK_URL=https://rpc.elysium.kinetiq.xyz
 
 ## What's not deployed yet
 
-1. Sats008 Quantum Research Registry smart contract.
+1. Sats Encyclo Quantum Research Registry smart contract.
 2. On-chain recording of research publication hashes, dataset fingerprints, or experiment attestations.
 3. A complete live collaboration graph from Entangle Core when that API is unavailable.
 4. Quantum-circuit execution against real hardware or a hosted quantum simulator.
@@ -156,10 +156,10 @@ See `UPSTREAM-NOTICES.md` for attribution and licensing notes.
 ### v0.7.6 interface update
 The Overview uses a responsive horizontal navigation, a centered Ares centerpiece and a multi-layer quantum energy field. The discipline ecosystem map now shows connected, animated signals while retaining its five original disciplines and repository-derived counts. Cursor and hover interactions have been enhanced. The Intro is a single fixed viewport without blank-page scrolling.
 
-#### Configure the BUY SATS008 launch action
-Open `assets/js/token-config.js` when the token launch is confirmed. Set `contractAddress` to the official EVM contract address after deployment. `uniswapChain` already defaults to `elysium` for Sats008 Quantum; change it only if the token is deployed on a different Uniswap Web App network. The header BUY SATS008 action remains disabled until the contract address is valid, then automatically opens a prefilled Uniswap swap page for the token. Leave only `contractAddress` empty while the launch details are pending. The Intro still reads the same contract address and exposes its copy control when the address is present.
+#### Configure the BUY SATS ENCYCLO QUANTUM launch action
+Open `assets/js/token-config.js` when the token launch is confirmed. Set `contractAddress` to the official EVM contract address after deployment. `uniswapChain` already defaults to `elysium` for Sats Encyclo Quantum; change it only if the token is deployed on a different Uniswap Web App network. The header BUY SATS ENCYCLO QUANTUM action remains disabled until the contract address is valid, then automatically opens a prefilled Uniswap swap page for the token. Leave only `contractAddress` empty while the launch details are pending. The Intro still reads the same contract address and exposes its copy control when the address is present.
 
-Elysium Mainnet is supported by the Uniswap Web App (Chain ID `99901`; native gas asset HYPE). The current token configuration defaults to `uniswapChain: "elysium"`. After the token is deployed and an EVM contract address is confirmed, set `contractAddress` in `assets/js/token-config.js`. The header BUY SATS008 action then opens the Uniswap Web App with Elysium selected and the Sats008 contract prefilled as the output token. The input token is left unset so Uniswap can use the native asset for the selected network. This is a custom-link integration: users connect their own wallet, review the available pool/route, price impact and fees, then confirm the swap inside Uniswap. The button stays disabled while the contract address is blank or invalid; a deployed token and usable Uniswap pool/liquidity are required for a trade to quote and execute.
+Elysium Mainnet is supported by the Uniswap Web App (Chain ID `99901`; native gas asset HYPE). The current token configuration defaults to `uniswapChain: "elysium"`. After the token is deployed and an EVM contract address is confirmed, set `contractAddress` in `assets/js/token-config.js`. The header BUY SATS ENCYCLO QUANTUM action then opens the Uniswap Web App with Elysium selected and the Sats Encyclo Quantum contract prefilled as the output token. The input token is left unset so Uniswap can use the native asset for the selected network. This is a custom-link integration: users connect their own wallet, review the available pool/route, price impact and fees, then confirm the swap inside Uniswap. The button stays disabled while the contract address is blank or invalid; a deployed token and usable Uniswap pool/liquidity are required for a trade to quote and execute.
 
 
 ### v0.7.7 navigation fix
@@ -167,11 +167,11 @@ The top navigation buttons now size to their content and remain visible without 
 
 
 ### v0.7.8 visual polish
-The top navigation is centered. The Overview SATS008 QUANTUM title uses Oxanium with a horizontal reveal and animated metallic sheen. The title remains readable and stationary; the light sweep moves across the lettering rather than scrolling the text off the page.
+The top navigation is centered. The Overview SATS ENCYCLO QUANTUM title uses Oxanium with a horizontal reveal and animated metallic sheen. The title remains readable and stationary; the light sweep moves across the lettering rather than scrolling the text off the page.
 
 
 ### v0.7.9 title marquee
-The Overview `SATS008 QUANTUM` headline now travels continuously from right to left in a seamless loop, with a metallic silver light sweep. The title stays clipped within its own heading lane and honors reduced-motion preferences.
+The Overview `SATS ENCYCLO QUANTUM` headline now travels continuously from right to left in a seamless loop, with a metallic silver light sweep. The title stays clipped within its own heading lane and honors reduced-motion preferences.
 
 
 ## Vercel deployment adapter (v0.7.10)

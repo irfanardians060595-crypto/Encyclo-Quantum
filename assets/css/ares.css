@@ -4260,3 +4260,26 @@ body.intro-pending #quantum-background{
 /* Implementation 24: official Elysium mark in the overview blockchain card only. */
 .chain-panel .elysium-mark{width:37px;height:37px;flex:0 0 37px;padding:0;border:0;background:transparent;border-radius:0;color:transparent;overflow:visible}
 .chain-panel .elysium-mark img{display:block;width:37px;height:37px;object-fit:contain}
+
+/* IMPLEMENTATION 32 — SATS008 orange identity background + transparent emblem */
+:root{
+  --sats008-orange:#F84A00;
+  --bg:var(--sats008-orange)!important;
+}
+html,body{
+  background:var(--sats008-orange)!important;
+}
+body{
+  background-color:var(--sats008-orange)!important;
+}
+.intro-screen{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,116,35,.28),transparent 58%),
+    linear-gradient(145deg,#FF5100 0%,#F84A00 52%,#E94300 100%)!important;
+}
+.app-shell{
+  background:transparent!important;
+}
+.aurora,.dots,.vignette{
+  opacity:.12!important;
+}

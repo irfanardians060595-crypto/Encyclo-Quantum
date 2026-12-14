@@ -381,7 +381,7 @@ export async function handleRequest(req, res) {
     if (pathname.startsWith('/proxy/github/')) { url.pathname = pathname; await proxyGithub(req, res, url); return; }
     if (pathname === '/proxy/research/papers') { if (req.method !== 'GET') { res.writeHead(405, { Allow: 'GET' }); res.end('Method not allowed'); return; } await proxyOpenAlex(res); return; }
     if (pathname === '/proxy/robinhood') { await proxyRobinhood(req, res); return; }
-    if (pathname === '/healthz') { sendJson(res, 200, { ok: true, app: 'Ares Quantum', chainId: 4663, rpc: 'read-only' }); return; }
+    if (pathname === '/healthz') { sendJson(res, 200, { ok: true, app: 'Sats008 Quantum', chainId: 4663, rpc: 'read-only' }); return; }
 
     // Vercel serves static assets from its CDN. Keep the original local
     // preview behavior so `npm start` still serves index.html and assets.
@@ -406,7 +406,7 @@ export async function handleRequest(req, res) {
 // exported handler is invoked as a serverless Function and static files use the CDN.
 if (!process.env.VERCEL) {
   createServer(handleRequest).listen(port, '0.0.0.0', () => {
-    console.log(`Ares Quantum preview running at http://0.0.0.0:${port}`);
+    console.log(`Sats008 Quantum preview running at http://0.0.0.0:${port}`);
     console.log(`Entangle Core API: ${entangleBase}`);
     console.log(`Robinhood Chain Mainnet RPC: ${rpcProviders[0]?.url} (chain 4663, read-only)`);
     console.log('GitHub Search API fallback: enabled (add GITHUB_TOKEN to .env to increase API quota).');

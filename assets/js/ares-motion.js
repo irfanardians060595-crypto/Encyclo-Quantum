@@ -44,27 +44,27 @@
     }
   }
 
-  // Header purchase action: always open the official Uniswap Elysium swap surface.
+  // Header purchase action: always open the official Uniswap Robinhood Chain swap surface.
   // When the token CA exists, preselect it as the output asset. No fake CA is used.
   const buyButton = document.getElementById('buy-encyclo');
   if (buyButton) {
-    const chain = String(tokenConfig.uniswapChain || 'elysium').trim().toLowerCase();
-    const chainId = Number(tokenConfig.uniswapChainId || 99901);
+    const chain = String(tokenConfig.uniswapChain || 'robinhood').trim().toLowerCase();
+    const chainId = Number(tokenConfig.uniswapChainId || 4663);
     const chainSlugs = new Set([
       'ethereum', 'arbitrum', 'avalanche', 'base', 'bnb', 'celo',
-      'elysium', 'ink', 'linea', 'monad', 'optimism', 'polygon',
+      'ink', 'linea', 'monad', 'optimism', 'polygon', 'robinhood',
       'soneium', 'unichain', 'worldchain', 'xlayer', 'zksync', 'zora'
     ]);
     const validEvmAddress = /^0x[a-fA-F0-9]{40}$/.test(contractAddress) &&
       !/^0x0{40}$/i.test(contractAddress);
     const validChain = chainSlugs.has(chain) &&
-      (chain !== 'elysium' || chainId === 99901);
+      (chain !== 'robinhood' || chainId === 4663);
 
     // The official Uniswap embed URL supports an explicit chain parameter.
     // It avoids the broken legacy /swap path and opens directly into swap-only view.
     const swapUrl = new URL('https://app.uniswap.org/embed');
     swapUrl.searchParams.set('view', 'swap');
-    swapUrl.searchParams.set('chain', validChain ? chain : 'elysium');
+    swapUrl.searchParams.set('chain', validChain ? chain : 'robinhood');
     swapUrl.searchParams.set('theme', 'dark');
     if (validEvmAddress) {
       swapUrl.searchParams.set('outputCurrency', contractAddress);
@@ -77,11 +77,11 @@
     buyButton.classList.add('is-ready');
     buyButton.setAttribute('aria-disabled', 'false');
     buyButton.setAttribute('aria-label', validEvmAddress
-      ? 'Buy Encyclo on Uniswap Elysium'
-      : 'Open Uniswap Elysium swap; Encyclo token address is coming soon');
+      ? 'Buy Sats008 on Uniswap Robinhood Chain'
+      : 'Open Uniswap Robinhood Chain swap; Sats008 token address is coming soon');
     buyButton.title = validEvmAddress
-      ? `Open Encyclo on Uniswap (${tokenConfig.networkLabel || chain}). Review the token, available route, price impact and transaction details before confirming.`
-      : 'Open Uniswap Elysium swap. The token address is not configured yet, so select Encyclo by its contract address after it is announced.';
+      ? `Open Sats008 on Uniswap (${tokenConfig.networkLabel || chain}). Review the token, available route, price impact and transaction details before confirming.`
+      : 'Open Uniswap on Robinhood Chain. The token address is not configured yet, so select Sats008 by its contract address after it is announced.';
   }
 
   // Shared motion helper: start a single canvas loop and pause it when the tab is hidden.
